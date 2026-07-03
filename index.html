@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning Interview Prep — 200 Questions + 10 Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0d;
+    --bg-soft:#141416;
+    --card:#19191c;
+    --card-hover:#202023;
+    --border:#2a2a2e;
+    --orange:#ff7a18;
+    --orange-soft:#ffb37a;
+    --orange-dim:#cc6313;
+    --text:#f1f1ef;
+    --text-dim:#a8a8ac;
+    --green:#5fd17a;
+    --yellow:#f0c861;
+    --red:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    scroll-behavior:smooth;
+  }
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,122,24,0.08), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(255,122,24,0.05), transparent 45%),
+      var(--bg);
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;}
+
+  /* Header */
+  header{
+    padding:48px 24px 32px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(255,122,24,0.06), transparent);
+  }
+  header .tag{
+    display:inline-block;
+    color:var(--orange);
+    background:rgba(255,122,24,0.1);
+    border:1px solid rgba(255,122,24,0.3);
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  header h1{
+    font-size:clamp(28px,5vw,44px);
+    font-weight:800;
+    line-height:1.15;
+    margin-bottom:12px;
+  }
+  header h1 span{color:var(--orange);}
+  header p{
+    color:var(--text-dim);
+    max-width:640px;
+    margin:0 auto;
+    font-size:15px;
+  }
+
+  /* Tabs */
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:28px auto 0;
+    max-width:500px;
+    padding:0 16px;
+  }
+  .tab-btn{
+    flex:1;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:12px 16px;
+    border-radius:10px;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:'Inter',sans-serif;
+  }
+  .tab-btn:hover{border-color:var(--orange-dim);color:var(--text);}
+  .tab-btn.active{
+    background:linear-gradient(135deg, var(--orange), var(--orange-dim));
+    color:#1a0e02;
+    border-color:var(--orange);
+  }
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  /* ===== Questions section ===== */
+  .stats-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:32px 0 20px;
+  }
+  .stat{
+    flex:1;
+    min-width:130px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .stat .num{font-size:26px;font-weight:800;color:var(--orange);font-family:'Sora',sans-serif;}
+  .stat .lbl{font-size:12px;color:var(--text-dim);margin-top:2px;}
+
+  .progress-outer{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:999px;
+    height:10px;
+    overflow:hidden;
+    margin-bottom:24px;
+  }
+  .progress-inner{
+    height:100%;
+    background:linear-gradient(90deg, var(--orange-dim), var(--orange));
+    width:0%;
+    transition:width .3s ease;
+  }
+
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .search-box{
+    flex:2;
+    min-width:220px;
+    position:relative;
+  }
+  .search-box input{
+    width:100%;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 16px 12px 38px;
+    border-radius:10px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+  }
+  .search-box input:focus{outline:none;border-color:var(--orange);}
+  .search-box::before{
+    content:"⌕";
+    position:absolute;
+    left:14px;top:50%;
+    transform:translateY(-50%);
+    color:var(--text-dim);
+    font-size:16px;
+  }
+  select{
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 14px;
+    border-radius:10px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+  }
+  select:focus{outline:none;border-color:var(--orange);}
+
+  .diff-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+  .diff-chip{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text-dim);
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .diff-chip.active{
+    border-color:var(--orange);
+    color:var(--orange);
+    background:rgba(255,122,24,0.1);
+  }
+
+  .q-list{display:flex;flex-direction:column;gap:14px;}
+  .q-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:.15s;
+  }
+  .q-card:hover{border-color:var(--orange-dim);}
+  .q-card.done{opacity:0.85;}
+  .q-card.done .q-text{text-decoration:line-through;text-decoration-color:var(--orange-dim);}
+  
+  .q-header-row{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    width:100%;
+    cursor:pointer;
+  }
+  
+  .q-check{
+    width:22px;height:22px;
+    border-radius:6px;
+    border:2px solid var(--border);
+    flex-shrink:0;
+    margin-top:2px;
+    display:flex;align-items:center;justify-content:center;
+    transition:.15s;
+  }
+  .q-card.done .q-check{
+    background:var(--orange);
+    border-color:var(--orange);
+    color:#1a0e02;
+    font-weight:700;
+    font-size:13px;
+  }
+  .q-body{flex:1;}
+  .q-meta{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;}
+  .q-id{color:var(--text-dim);font-size:11px;font-weight:600;}
+  .q-cat{
+    color:var(--orange-soft);
+    font-size:11px;
+    font-weight:600;
+    background:rgba(255,122,24,0.08);
+    padding:2px 8px;
+    border-radius:6px;
+  }
+  .q-diff{
+    font-size:11px;
+    font-weight:700;
+    padding:2px 8px;
+    border-radius:6px;
+  }
+  .q-diff.Easy{color:var(--green);background:rgba(95,209,122,0.1);}
+  .q-diff.Medium{color:var(--yellow);background:rgba(240,200,97,0.1);}
+  .q-diff.Hard{color:var(--red);background:rgba(255,107,107,0.1);}
+  .q-text{font-size:15px;line-height:1.5;color:var(--text);font-weight:500;}
+
+  /* Collapsible Answer Styling */
+  .ans-trigger-btn{
+    align-self:flex-start;
+    background:transparent;
+    border:none;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 0;
+    margin-left:36px;
+    transition:color 0.2s;
+  }
+  .ans-trigger-btn:hover{
+    color:var(--orange-soft);
+  }
+  .ans-trigger-btn .arrow{
+    transition:transform 0.2s;
+    font-size:10px;
+  }
+  .ans-trigger-btn.expanded .arrow{
+    transform:rotate(180deg);
+  }
+
+  .q-ans-container{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding:0 36px;
+    background:rgba(255,122,24,0.02);
+    border-radius:8px;
+  }
+  .q-ans-container.show{
+    max-height:1000px;
+    padding:12px 36px;
+    border:1px solid rgba(255,122,24,0.05);
+    margin-top:4px;
+  }
+  .ans-block{
+    margin-bottom:12px;
+  }
+  .ans-block:last-child{
+    margin-bottom:0;
+  }
+  .ans-label{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-bottom:4px;
+  }
+  .ans-label.en{ color: var(--green); }
+  .ans-label.roman{ color: var(--orange-soft); }
+  .ans-content{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--text-dim);
+  }
+
+  .no-results{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--text-dim);
+  }
+
+  /* ===== Projects section ===== */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    gap:18px;
+    margin:32px 0 20px;
+  }
+  .proj-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    transition:.2s;
+    position:relative;
+    overflow:hidden;
+  }
+  .proj-card:hover{
+    border-color:var(--orange-dim);
+    transform:translateY(-2px);
+  }
+  .proj-num{
+    position:absolute;
+    top:14px;right:18px;
+    font-family:'Sora',sans-serif;
+    font-size:38px;
+    font-weight:800;
+    color:rgba(255,122,24,0.08);
+  }
+  .proj-card h3{
+    color:var(--orange);
+    font-size:18px;
+    margin-bottom:10px;
+    padding-right:30px;
+  }
+  .proj-level{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:12px;
+    background:rgba(255,122,24,0.1);
+    color:var(--orange-soft);
+    border:1px solid rgba(255,122,24,0.25);
+  }
+  .proj-card p{
+    color:var(--text-dim);
+    font-size:13.5px;
+    line-height:1.6;
+    margin-bottom:14px;
+  }
+  .proj-stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:14px;
+  }
+  .proj-stack span{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-size:11px;
+    padding:4px 9px;
+    border-radius:6px;
+  }
+  .proj-resume{
+    border-top:1px dashed var(--border);
+    padding-top:12px;
+    font-size:12.5px;
+    color:var(--orange-soft);
+    line-height:1.5;
+  }
+  .proj-resume b{color:var(--orange);}
+
+  .hidden{display:none !important;}
+
+  footer{
+    text-align:center;
+    margin-top:50px;
+    color:var(--text-dim);
+    font-size:12px;
+    padding:0 20px;
+  }
+  footer span{color:var(--orange); }
+
+  @media(max-width:600px){
+    .stats-bar{flex-direction:row;flex-wrap:wrap;}
+    .q-card{padding:14px 16px;}
+    .ans-trigger-btn{margin-left:36px;}
+    .q-ans-container{padding:0 16px;}
+    .q-ans-container.show{padding:10px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Muhammad Usman · AI &amp; ML Track</div>
+  <h1>Machine Learning <span>Interview Prep</span></h1>
+  <p>200 curated ML questions across 20 core topics with progress tracking, plus 10 unique project ideas that actually look good on a resume.</p>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="questions">200 Questions</button>
+    <button class="tab-btn" data-tab="projects">10 Projects</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- QUESTIONS TAB -->
+  <section id="questions-tab">
+    <div class="stats-bar">
+      <div class="stat"><div class="num" id="statTotal">200</div><div class="lbl">Total Questions</div></div>
+      <div class="stat"><div class="num" id="statDone">0</div><div class="lbl">Completed</div></div>
+      <div class="stat"><div class="num" id="statLeft">200</div><div class="lbl">Remaining</div></div>
+      <div class="stat"><div class="num" id="statPct">0%</div><div class="lbl">Progress</div></div>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search questions or topics...">
+      </div>
+      <select id="categoryFilter"><option value="all">All Categories</option></select>
+      <select id="statusFilter">
+        <option value="all">All</option>
+        <option value="done">Completed</option>
+        <option value="pending">Pending</option>
+      </select>
+    </div>
+
+    <div class="diff-filters" id="diffFilters">
+      <div class="diff-chip active" data-diff="all">All Levels</div>
+      <div class="diff-chip" data-diff="Easy">Easy</div>
+      <div class="diff-chip" data-diff="Medium">Medium</div>
+      <div class="diff-chip" data-diff="Hard">Hard</div>
+    </div>
+
+    <div class="q-list" id="qList"></div>
+    <div class="no-results hidden" id="noResults">No questions match your filters.</div>
+  </section>
+
+  <!-- PROJECTS TAB -->
+  <section id="projects-tab" class="hidden">
+    <div class="projects-grid" id="projGrid"></div>
+  </section>
+
+  <footer>Built for resume-ready prep · Progress is saved automatically in your browser · <span>Muhammad Usman</span></footer>
+</div>
+
+<script>
+const questions = [
+  {
+    "id": 1,
+    "category": "ML Basics",
+    "question": "What is Machine Learning and how does it differ from traditional programming?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Machine Learning is an AI field where algorithms learn patterns directly from data to make decisions, while traditional programming requires human developers to write explicit, manual rules.",
+      "roman": "Machine Learning AI ki branch hai jahan algorithms data se patterns khud seekhte hain, jabki traditional programming mein manually explicit rules aur logic code karna parta hai."
+    }
+  },
+  {
+    "id": 2,
+    "category": "ML Basics",
+    "question": "Explain the difference between supervised, unsupervised, and reinforcement learning.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Supervised learning uses labeled training data. Unsupervised learning finds hidden patterns in unlabeled data. Reinforcement learning uses trial-and-error rewards and punishments.",
+      "roman": "Supervised mein labeled data use hota hai. Unsupervised bina labels ke data mein patterns dhundta hai. Reinforcement learning trial-and-error (reward/punishment) par chalta hai."
+    }
+  },
+  {
+    "id": 3,
+    "category": "ML Basics",
+    "question": "What is the difference between AI, ML, and Deep Learning?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "AI is the broad concept of smart machines. ML is a subset of AI that learns from data. Deep Learning is a subset of ML using multi-layered neural networks.",
+      "roman": "AI sabse broad field hai smart machines banane ke liye. ML uska subset hai jo data se seekhta hai. Deep Learning ML ka subset hai jo neural networks use karta hai."
+    }
+  },
+  {
+    "id": 4,
+    "category": "ML Basics",
+    "question": "What are features and labels in a dataset?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Features are the input variables (columns used to predict). Labels are the target variables (the actual output or class we want to predict).",
+      "roman": "Features input variables (columns) hote hain jinse prediction hoti hai. Labels target output variable hote hain jise predict karna hota hai."
+    }
+  },
+  {
+    "id": 5,
+    "category": "ML Basics",
+    "question": "Explain the difference between classification and regression problems.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Classification predicts discrete classes or categories (e.g., Yes/No, Cat/Dog). Regression predicts continuous numeric values (e.g., house price, temperature).",
+      "roman": "Classification discrete classes predict karta hai (e.g. Spam/Not Spam). Regression continuous numbers predict karta hai (e.g. temperature ya ghar ki keemat)."
+    }
+  },
+  {
+    "id": 6,
+    "category": "ML Basics",
+    "question": "What is the curse of dimensionality?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "It refers to problems that arise when analyzing data in high-dimensional spaces. As features increase, data becomes sparse, requiring exponentially more data to generalize.",
+      "roman": "Jab dataset mein features bohot zyada ho jate hain, toh data points ke beech ka faasla barh jata hai aur model complex ho jata hai, jise train karne ke liye bohot data chahiye hota hai."
+    }
+  },
+  {
+    "id": 7,
+    "category": "ML Basics",
+    "question": "What is the difference between parametric and non-parametric models?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Parametric models assume a fixed functional form and have a fixed number of parameters (e.g., Linear Regression). Non-parametric models do not make strong assumptions and scale with data (e.g., KNN).",
+      "roman": "Parametric models data ke structure ke bare mein pehle se assumptions banate hain (e.g. Linear Regression). Non-parametric models koi assumptions nahi lete aur parameters data ke sath barhte hain."
+    }
+  },
+  {
+    "id": 8,
+    "category": "ML Basics",
+    "question": "What is a hypothesis function in ML?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A hypothesis function is a mathematical function that maps input features to predicted outputs, representing the model's approximation of the target function.",
+      "roman": "Hypothesis function woh mathematical formula hai jo input features ko output prediction mein convert karta hai. Yeh target actual function ki approximation hoti hai."
+    }
+  },
+  {
+    "id": 9,
+    "category": "ML Basics",
+    "question": "What is the difference between online learning and batch learning?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Batch learning trains the model on the entire dataset at once (offline). Online learning updates the model incrementally as new data arrives (real-time stream).",
+      "roman": "Batch learning mein poore dataset ko ek hi baar mein train karte hain. Online learning mein jaise hi naya data aata hai, model ko thoda thoda karke update kiya jata hai."
+    }
+  },
+  {
+    "id": 10,
+    "category": "ML Basics",
+    "question": "What is semi-supervised learning and when is it used?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "It is a paradigm that uses a small amount of labeled data alongside a large amount of unlabeled data to train models, reducing the high cost of manual data labeling.",
+      "roman": "Yeh supervised aur unsupervised ka mix hai, jismein thoda labeled data aur bohot saara unlabeled data use hota hai, kyunki data ko manually label karna mehanga hota hai."
+    }
+  },
+  {
+    "id": 11,
+    "category": "Linear Regression",
+    "question": "Explain how linear regression works and its assumptions.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Linear regression models the linear relationship between features and output. Key assumptions: linearity, independence of errors, homoscedasticity, and normality of residuals.",
+      "roman": "Linear regression features aur output ke beech ek seedhi line fit karta hai. Assumptions: linear relation, errors ka independent hona, constant variance (homoscedasticity), aur normal residuals."
+    }
+  },
+  {
+    "id": 12,
+    "category": "Linear Regression",
+    "question": "What is the cost function used in linear regression?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "The Mean Squared Error (MSE) is commonly used. It measures the average of the squares of the errors between predicted and actual values.",
+      "roman": "Linear regression mein Mean Squared Error (MSE) cost function use hota hai. Yeh predictions aur actual values ke beech ke squares ka average nikalta hai."
+    }
+  },
+  {
+    "id": 13,
+    "category": "Linear Regression",
+    "question": "What is gradient descent and how does it optimize linear regression?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "An optimization algorithm that iteratively minimizes the cost function by moving weights in the opposite direction of the gradient step-by-step.",
+      "roman": "Gradient Descent cost function ko minimize karne ka tareeqa hai. Yeh step-by-step weights ko update karke minimum error ki taraf le jata hai."
+    }
+  },
+  {
+    "id": 14,
+    "category": "Linear Regression",
+    "question": "What is the difference between simple and multiple linear regression?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Simple linear regression uses exactly one independent variable to make predictions. Multiple linear regression uses two or more independent variables.",
+      "roman": "Simple linear regression mein prediction ke liye sirf ek independent feature hota hai. Multiple linear regression mein do ya do se zyada independent features hote hain."
+    }
+  },
+  {
+    "id": 15,
+    "category": "Linear Regression",
+    "question": "What is multicollinearity and how does it affect linear regression?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "It occurs when independent variables are highly correlated with each other, making weight coefficients unstable and difficult to interpret accurately.",
+      "roman": "Jab independent variables aapas mein bohot correlated hote hain, toh model ko samajh nahi aata kis variable ko kitni weightage deni hai, jis se results unstable ho jate hain."
+    }
+  },
+  {
+    "id": 16,
+    "category": "Linear Regression",
+    "question": "What is R-squared and adjusted R-squared?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "R-squared measures the proportion of variance explained by features. Adjusted R-squared accounts for the number of features, penalizing unnecessary additions.",
+      "roman": "R-squared batata hai ke model ne data ki variance ko kitna capture kiya. Adjusted R-squared features ki quantity ko penalize karta hai taake fazool features add na hon."
+    }
+  },
+  {
+    "id": 17,
+    "category": "Linear Regression",
+    "question": "What is heteroscedasticity in regression?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "It refers to a condition where the variance of residuals/errors is not constant across all levels of the independent variables, violating linear assumptions.",
+      "roman": "Yeh tab hota hai jab predictions ke error ka spread (variance) poore dataset mein ek jaisa nahi rehta, balki kisi jagah zyada aur kisi jagah kam ho jata hai."
+    }
+  },
+  {
+    "id": 18,
+    "category": "Linear Regression",
+    "question": "Explain polynomial regression and when it is used.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A form of regression where the relationship between independent variables and output is modeled as an nth degree polynomial, useful for non-linear data patterns.",
+      "roman": "Jab data non-linear ya teerha ho, toh hum features ki power barha kar (squares/cubes) curved line fit karte hain, jise Polynomial regression kehte hain."
+    }
+  },
+  {
+    "id": 19,
+    "category": "Linear Regression",
+    "question": "What are residuals and why are they analyzed?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Residuals are the differences between predicted and actual values. Analyzing them helps diagnose if the regression model's core assumptions are met.",
+      "roman": "Actual aur predicted output ke gap ko residuals (errors) kehte hain. Inhein analyze karne se pata chalta hai ke model regression ke rules follow kar raha hai ya nahi."
+    }
+  },
+  {
+    "id": 20,
+    "category": "Linear Regression",
+    "question": "What is the normal equation method for linear regression?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "An analytical way to solve for the model parameters directly without using iterative optimization algorithms: theta = (XT * X)-1 * XT * y.",
+      "roman": "Bina iterative process ya loops ke directly parameters/weights nikalne ka mathematical tareeqa hai normal equation: theta = (XT * X)-1 * XT * y."
+    }
+  },
+  {
+    "id": 21,
+    "category": "Logistic Regression",
+    "question": "Explain how logistic regression works for classification.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "It passes a linear combination of input features through the sigmoid function, generating a probability score between 0 and 1 for binary classification.",
+      "roman": "Yeh inputs ko linear combination ke baad sigmoid function mein dalta hai jo probability score (0 to 1) deta hai, binary classification ke liye."
+    }
+  },
+  {
+    "id": 22,
+    "category": "Logistic Regression",
+    "question": "What is the sigmoid function and why is it used in logistic regression?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "It is an S-shaped activation function (1 / (1 + e^-z)) that maps any real number into the probability interval [0, 1].",
+      "roman": "Sigmoid ek mathematical function hai jo kisi bhi value ko compress karke 0 aur 1 ke beech (probability range) le aata hai."
+    }
+  },
+  {
+    "id": 23,
+    "category": "Logistic Regression",
+    "question": "What is the cost function for logistic regression and why not MSE?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Log loss (Binary Cross-Entropy) is used. MSE is not used because the resulting optimization space would be non-convex, creating local minima problems.",
+      "roman": "Log loss use hota hai. MSE isliye use nahi hota kyunki sigmoid ke sath loss landscape non-convex ho jata hai aur global minimum tak pohnchna mushkil hota hai."
+    }
+  },
+  {
+    "id": 24,
+    "category": "Logistic Regression",
+    "question": "What is the decision boundary in logistic regression?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A line or hyperplane that separates the input space into different class regions based on the model's threshold (typically probability = 0.5).",
+      "roman": "Yeh woh boundary line hai jo features ko alag-alag classes mein divide karti hai. Standard value iski probability >= 0.5 hoti hai binary ke liye."
+    }
+  },
+  {
+    "id": 25,
+    "category": "Logistic Regression",
+    "question": "Explain multiclass classification using logistic regression (one-vs-rest, softmax).",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "One-vs-Rest trains a separate classifier for each class. Softmax extends the sigmoid function to multi-class outputs, yielding a probability distribution.",
+      "roman": "One-vs-Rest mein har class ke liye alag binary model banta hai. Softmax sigmoid ka multi-class version hai jo probabilities ka vector output karta hai."
+    }
+  },
+  {
+    "id": 26,
+    "category": "Logistic Regression",
+    "question": "What is maximum likelihood estimation in logistic regression?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A statistical method used to find parameters that maximize the probability of observing the actual labels present in the training dataset.",
+      "roman": "Yeh model parameters find karne ki statistics technique hai jisse parameters is tarah adjust hote hain jo dataset ke actual output ko observe karne ki probability barhaye."
+    }
+  },
+  {
+    "id": 27,
+    "category": "Logistic Regression",
+    "question": "What is the odds ratio in logistic regression?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "The ratio of the probability of an event occurring (p) to the probability of it not occurring (1 - p). In log terms: log(p / (1-p)).",
+      "roman": "Odds ratio event hone ki probability aur na hone ki probability ki ratio hoti hai: p / (1 - p). Iska log form log-odds ya logit kehlata hai."
+    }
+  },
+  {
+    "id": 28,
+    "category": "Logistic Regression",
+    "question": "How do you handle imbalanced classes in logistic regression?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "By adjusting class weights in the loss function, oversampling the minority class (SMOTE), undersampling, or using threshold tuning.",
+      "roman": "Loss function mein class weights change karke, minority class ko oversample (SMOTE) karke, ya decision threshold ko adjust karke."
+    }
+  },
+  {
+    "id": 29,
+    "category": "Logistic Regression",
+    "question": "What is the difference between logistic regression and linear regression?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Linear regression predicts continuous values using a line. Logistic regression predicts discrete probability classes using the sigmoid curve.",
+      "roman": "Linear regression continuous output deta hai simple line ke zariye. Logistic regression classes predict karta hai sigmoid probabilities ke zariye."
+    }
+  },
+  {
+    "id": 30,
+    "category": "Logistic Regression",
+    "question": "What are the assumptions of logistic regression?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Binary/ordinal dependent variable, independence of observations, no multicollinearity, and linearity of independent variables to logit.",
+      "roman": "Dependent variable classes mein ho, data observations independent hon, multicollinearity na ho, aur features log-odds ke sath linearly related hon."
+    }
+  },
+  {
+    "id": 31,
+    "category": "Decision Trees",
+    "question": "How does a decision tree algorithm work?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "It recursively splits the dataset into subsets based on feature values that maximize data purity (homogeneity) using split criteria.",
+      "roman": "Yeh bar-bar features ke basis par data ko groups mein divide karta hai taake har leaf/end node mein ek hi class ke instances bachain."
+    }
+  },
+  {
+    "id": 32,
+    "category": "Decision Trees",
+    "question": "What is entropy and information gain in decision trees?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Entropy measures impurity/randomness. Information Gain measures the reduction in entropy achieved by splitting data on a specific feature.",
+      "roman": "Entropy data ki impurity (mixture) ko batati hai. Information Gain batata hai ke kisi feature par split karne se entropy kitni kam hui."
+    }
+  },
+  {
+    "id": 33,
+    "category": "Decision Trees",
+    "question": "What is the Gini impurity measure?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A split metric representing the probability of misclassifying a randomly chosen element from the set if it were randomly labeled according to the distribution.",
+      "roman": "Yeh ek metric hai jo batata hai ke data set mein kitna mixture hai. Pure node ki Gini impurity 0 hoti hai. Formula: 1 - sum(pi^2)."
+    }
+  },
+  {
+    "id": 34,
+    "category": "Decision Trees",
+    "question": "What is pruning in decision trees and why is it needed?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Pruning removes nodes that provide little predictive power. It is crucial to reduce tree size and prevent model overfitting.",
+      "roman": "Pruning tree ke extra branches ko cut karne ka process hai, taake tree chota ho aur overfitting na kare."
+    }
+  },
+  {
+    "id": 35,
+    "category": "Decision Trees",
+    "question": "What are the advantages and disadvantages of decision trees?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Advantages: highly interpretable, handles non-linear relationships. Disadvantages: high variance, prone to overfitting.",
+      "roman": "Fayde: easily interpretable aur non-linear data handle karte hain. Nuksaan: overfitting ke chances zyada hote hain aur low accuracy dete hain single models."
+    }
+  },
+  {
+    "id": 36,
+    "category": "Decision Trees",
+    "question": "How do decision trees handle continuous and categorical variables?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "For categorical inputs, it splits by discrete values. For continuous inputs, it sorts values and tests thresholds (e.g., age < 30) iteratively.",
+      "roman": "Categorical values ke groups banaye jate hain. Continuous values ko sort karke thresholds test hote hain jaise ki weight > 70 aur check hota hai best split."
+    }
+  },
+  {
+    "id": 37,
+    "category": "Decision Trees",
+    "question": "What is overfitting in decision trees and how is it prevented?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A tree overfitting grows too deep, learning noise. Prevention: limit maximum depth, specify minimum samples per split, or use pruning.",
+      "roman": "Tree bohot gehra chala jaye toh noise seekhne lagta hai. Rokne ka tareeqa: max depth limit karna ya min samples size lagana."
+    }
+  },
+  {
+    "id": 38,
+    "category": "Decision Trees",
+    "question": "Explain the CART algorithm.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Classification and Regression Trees. It builds binary trees using Gini impurity for classification and variance reduction for regression.",
+      "roman": "CART classification aur regression trees dono banata hai. Yeh binary splits use karta hai aur regression ke liye variance reduction method lagata hai."
+    }
+  },
+  {
+    "id": 39,
+    "category": "Decision Trees",
+    "question": "What is the difference between ID3, C4.5, and CART?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "ID3 uses Information Gain (multi-way). C4.5 uses Gain Ratio. CART uses Gini Impurity for binary splits and supports regression.",
+      "roman": "ID3 Information Gain use karta hai aur multi-splits banata hai. C4.5 Gain Ratio use karta hai. CART binary splits banata hai aur regression support karta hai."
+    }
+  },
+  {
+    "id": 40,
+    "category": "Decision Trees",
+    "question": "How is feature importance calculated in decision trees?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "By computing the total decrease in node impurity (weighted by the probability of reaching that node) brought by splits on that feature.",
+      "roman": "Yeh dekha jata hai ke kis feature ne split par impurity ko kitna kam kiya. Jitna zyada reduction hoga, feature utna important hoga."
+    }
+  },
+  {
+    "id": 41,
+    "category": "Ensemble Methods",
+    "question": "What is ensemble learning and why is it effective?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "It combines predictions from multiple base models (weak learners) to construct a stronger model with lower variance or bias.",
+      "roman": "Yeh bohot saare base models ko combine karke predictions karta hai jisse individually weaknesses door hoti hain aur error rate kam hota hai."
+    }
+  },
+  {
+    "id": 42,
+    "category": "Ensemble Methods",
+    "question": "Explain bagging and how Random Forest uses it.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Bagging trains base models on parallel bootstrap samples. Random Forest uses bagging on decision trees, subsetting features at each split.",
+      "roman": "Bagging data ke random samples banakar parallel models train karta hai. Random forest iska extension hai jo features ka bhi random subset leta hai splits par."
+    }
+  },
+  {
+    "id": 43,
+    "category": "Ensemble Methods",
+    "question": "Explain boosting and how it differs from bagging.",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Boosting trains models sequentially, where each new model focuses on correcting errors made by the previous models, unlike parallel bagging.",
+      "roman": "Bagging parallel hoti hai. Boosting sequential hoti hai, jahan har naya weak model purane model ki galtiyon se seekhta hai (errors par zyada focus karta hai)."
+    }
+  },
+  {
+    "id": 44,
+    "category": "Ensemble Methods",
+    "question": "How does AdaBoost work?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "It assigns weights to data points. Incorrectly classified samples get higher weights in subsequent iterations, focusing the next weak learner.",
+      "roman": "Yeh har iteration mein ghalat predict hue data points ke weights barha deta hai taake agla model un par zyada focus kare."
+    }
+  },
+  {
+    "id": 45,
+    "category": "Ensemble Methods",
+    "question": "How does Gradient Boosting work?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "It builds new models sequentially, training them to predict the pseudo-residuals (gradients of loss function) of the previous step.",
+      "roman": "AdaBoost weights badalta hai. Gradient Boosting naye tree ko purane tree ke residual errors (bache hue gaps) par train karta hai."
+    }
+  },
+  {
+    "id": 46,
+    "category": "Ensemble Methods",
+    "question": "What is XGBoost and why is it popular?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Extreme Gradient Boosting. It is highly optimized, parallelized, includes L1/L2 regularization to prevent overfitting, and handles missing values.",
+      "roman": "Yeh Gradient Boosting ka optimized aur parallelized version hai jo regularized hai, missing values support karta hai aur bohot fast results deta hai."
+    }
+  },
+  {
+    "id": 47,
+    "category": "Ensemble Methods",
+    "question": "What is the difference between Random Forest and Gradient Boosting?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Random Forest builds independent trees in parallel to reduce variance. Gradient Boosting builds sequential trees to reduce bias.",
+      "roman": "Random Forest parallel trees banata hai variance kam karne ke liye. Gradient Boosting sequential trees banata hai bias kam karne ke liye."
+    }
+  },
+  {
+    "id": 48,
+    "category": "Ensemble Methods",
+    "question": "What is stacking in ensemble learning?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Stacking trains a meta-model using predictions generated by several different base models as inputs for final output.",
+      "roman": "Stacking mein pehle multiple base models train hote hain, phir unki predictions ko as a feature lekar ek meta-model output predict karta hai."
+    }
+  },
+  {
+    "id": 49,
+    "category": "Ensemble Methods",
+    "question": "What is the bias-variance tradeoff in ensemble methods?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Bagging primarily reduces variance by averaging models. Boosting primarily reduces bias by iteratively correcting errors.",
+      "roman": "Bagging models ko average karke variance kam karti hai (underfitting par asar nahi parta). Boosting sequential models se bias (underfitting) ko target karti hai."
+    }
+  },
+  {
+    "id": 50,
+    "category": "Ensemble Methods",
+    "question": "What are out-of-bag (OOB) samples in Random Forest?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Data points not selected in the bootstrap sample of a tree, used as validation data to estimate the model's error without separate test sets.",
+      "roman": "Har tree ke bootstrap sampling mein jo data bach jata hai (approx 36%), use tree test karne ke liye use karta hai, jise out-of-bag error kehte hain."
+    }
+  },
+  {
+    "id": 51,
+    "category": "SVM",
+    "question": "Explain how Support Vector Machines work.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "SVM finds an optimal hyperplane that maximizes the margin (distance) between different classes of data in a high-dimensional space.",
+      "roman": "SVM aisi hyperplane (boundary) banata hai jo classes ke beech margin ya boundary gap ko maximum barhati hai."
+    }
+  },
+  {
+    "id": 52,
+    "category": "SVM",
+    "question": "What is a kernel trick and why is it used in SVM?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A technique to map low-dimensional, non-linearly separable data into higher-dimensional space where it becomes linearly separable, without computing new coordinates explicitly.",
+      "roman": "Teerhe/Non-linear data ko bina complex calculation ke high dimension mein transfer karta hai jahan line easily fit ho sake."
+    }
+  },
+  {
+    "id": 53,
+    "category": "SVM",
+    "question": "What is the difference between hard margin and soft margin SVM?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Hard margin SVM requires all data points to be classified correctly (no overlap). Soft margin SVM allows some misclassifications using slack variables.",
+      "roman": "Hard margin mein data groups mein koi mixing allowed nahi hoti. Soft margin mein slack variables ke zariye thodi galti ignore ki jaati hai (noise handle karne ke liye)."
+    }
+  },
+  {
+    "id": 54,
+    "category": "SVM",
+    "question": "What are support vectors?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "The critical data points closest to the decision hyperplane that define the position and orientation of the margin.",
+      "roman": "Yeh decision boundary ke sabse paas wale points hote hain jo boundary ki position aur margin coordinate set karte hain."
+    }
+  },
+  {
+    "id": 55,
+    "category": "SVM",
+    "question": "Explain different types of kernels used in SVM (linear, polynomial, RBF).",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Linear: for linearly separable data. Polynomial: models interactive features. RBF (Radial Basis Function): default for non-linear, uses distance metrics.",
+      "roman": "Linear simple straight data ke liye. Polynomial curved data ke liye. RBF default choice hai jo distance coordinate ke basis par circular boundary banati hai."
+    }
+  },
+  {
+    "id": 56,
+    "category": "SVM",
+    "question": "What is the role of the C parameter in SVM?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A regularization parameter: small C allows wider margins but more errors; large C forces tight margins, minimizing classification mistakes.",
+      "roman": "C boundary tightness control karta hai. Chota C margin ko broad rakhta hai aur error ignore karta hai. Bara C strict boundary banata hai jo overfit ho sakti hai."
+    }
+  },
+  {
+    "id": 57,
+    "category": "SVM",
+    "question": "How does SVM handle multiclass classification?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "By default SVM is binary. Multiclass is achieved using One-vs-One (OvO) or One-vs-Rest (OvR) strategies.",
+      "roman": "Default binary hai, par multiclass ke liye One-vs-Rest (OvR) ya One-vs-One (OvO) strategies use hoti hain."
+    }
+  },
+  {
+    "id": 58,
+    "category": "SVM",
+    "question": "What is the margin in SVM and why is it maximized?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "The distance between the decision hyperplane and the closest training points. Maximizing it improves model generalization.",
+      "roman": "Decision line aur support vectors ke beech ke gap ko margin kehte hain. Isko bada karne se model general test data par galti nahi karta."
+    }
+  },
+  {
+    "id": 59,
+    "category": "SVM",
+    "question": "What are the advantages and limitations of SVM?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Advantages: effective in high dimensions, memory efficient. Limitations: slow on large datasets, sensitive to noise/outliers.",
+      "roman": "Fayde: high-dimensional data par achi accuracy deta hai. Nuksaan: bade datasets par slow ho jata hai aur noise (outliers) par sensitive hota hai."
+    }
+  },
+  {
+    "id": 60,
+    "category": "SVM",
+    "question": "How is SVM used for regression (SVR)?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Support Vector Regression finds a tube of width epsilon that fits the maximum data points within it, minimizing error outside the tube.",
+      "roman": "SVR prediction line ke aaspas ek tube (width epsilon) banata hai aur koshish karta hai ke zyada se zyada data points us tube ke andar fit hon."
+    }
+  },
+  {
+    "id": 61,
+    "category": "Naive Bayes and KNN",
+    "question": "Explain how the Naive Bayes algorithm works.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A classifier based on Bayes' theorem that calculates the probability of a class given input features, assuming features are independent.",
+      "roman": "Bayes' Theorem par kaam karta hai. Yeh check karta hai ke features ke hone se target class ke hone ki probability kitni hai, assumptions independent maan kar."
+    }
+  },
+  {
+    "id": 62,
+    "category": "Naive Bayes and KNN",
+    "question": "Why is Naive Bayes called 'naive'?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Because it naively assumes that all input features are completely independent of each other, which is rarely true in real-world data.",
+      "roman": "Kyunki yeh assume karta hai ke saare features aapas mein independent hain, jabki real world data mein aisi independence rare hoti hai."
+    }
+  },
+  {
+    "id": 63,
+    "category": "Naive Bayes and KNN",
+    "question": "What are the different types of Naive Bayes classifiers?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Gaussian (for continuous data), Multinomial (for text counts), and Bernoulli (for binary features like word presence).",
+      "roman": "Gaussian (continuous continuous distribution data ke liye), Multinomial (text count analysis ke liye), aur Bernoulli (binary 0/1 data ke liye)."
+    }
+  },
+  {
+    "id": 64,
+    "category": "Naive Bayes and KNN",
+    "question": "How does K-Nearest Neighbors (KNN) work?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A lazy learner that classifies a data point by finding the majority class among its 'K' nearest neighbors based on distance.",
+      "roman": "Yeh naye point ke sabse paas wale 'K' points ko dekhta hai aur unki majority vote ke basis par new class label assign karta hai."
+    }
+  },
+  {
+    "id": 65,
+    "category": "Naive Bayes and KNN",
+    "question": "How do you choose the optimal value of K in KNN?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Using cross-validation: small K leads to overfitting (noise sensitive), large K leads to underfitting (smoothes boundary).",
+      "roman": "Cross-validation ke zariye. Chota K overfitting karta hai aur bada K model ko generic (underfit) kar deta hai."
+    }
+  },
+  {
+    "id": 66,
+    "category": "Naive Bayes and KNN",
+    "question": "What distance metrics are used in KNN?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Euclidean (straight line), Manhattan (grid path), and Minkowski (generalized form of both).",
+      "roman": "Euclidean distance (seedha rasta), Manhattan distance (blocks/grid rasta), aur Minkowski distance (in dono ka generalized math form)."
+    }
+  },
+  {
+    "id": 67,
+    "category": "Naive Bayes and KNN",
+    "question": "What is the curse of dimensionality's effect on KNN?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "In high dimensions, all points become almost equidistant from each other, making distance-based classification inaccurate.",
+      "roman": "High dimensions mein sab points ka faasla aapas mein barabar lagne lagta hai, jiski wajah se nearest neighbor ki calculation fail ho jaati hai."
+    }
+  },
+  {
+    "id": 68,
+    "category": "Naive Bayes and KNN",
+    "question": "What is Laplace smoothing in Naive Bayes?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A smoothing technique that adds 1 to all counts to prevent zero probability errors when encountering new words in test data.",
+      "roman": "Agar test data mein koi aisa word aa jaye jo model ne pehle na dekha ho, toh probability 0 ho jati hai. Usse bachne ke liye counts mein 1 add kiya jata hai."
+    }
+  },
+  {
+    "id": 69,
+    "category": "Naive Bayes and KNN",
+    "question": "What are the advantages and disadvantages of KNN?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Advantages: simple, no training phase. Disadvantages: high computational cost during inference, requires feature scaling.",
+      "roman": "Fayde: simple hai aur koi training time nahi lagta. Nuksaan: prediction time slow hota hai kyunki poore dataset se distance calculate karni parti hai."
+    }
+  },
+  {
+    "id": 70,
+    "category": "Naive Bayes and KNN",
+    "question": "How does feature scaling affect KNN performance?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Crucial. KNN is distance-based, so features with larger ranges will dominate distance calculations if not scaled.",
+      "roman": "Kyunki KNN distance-based hai, isliye agar scaling na ho toh bade range wale features calculation ko kharab kar dete hain."
+    }
+  },
+  {
+    "id": 71,
+    "category": "Clustering",
+    "question": "Explain how K-Means clustering works.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Randomly initializes K centroids, assigns points to the nearest centroid, recalculates centroids, and repeats until convergence.",
+      "roman": "K random centers set karta hai, points ko paas wale center mein daalta hai, centroids ko shift karta hai aur repeat karta hai jab tak clusters final na hon."
+    }
+  },
+  {
+    "id": 72,
+    "category": "Clustering",
+    "question": "How do you choose the optimal number of clusters (Elbow method, Silhouette score)?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Elbow method looks for a bend in WCSS curve. Silhouette score measures how similar a point is to its cluster vs other clusters (ideal close to 1).",
+      "roman": "Elbow method mein graph ka bend check hota hai. Silhouette score har cluster ki clear separation ko check karta hai (1 score ideal hai)."
+    }
+  },
+  {
+    "id": 73,
+    "category": "Clustering",
+    "question": "What is hierarchical clustering and its types (agglomerative, divisive)?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Agglomerative (bottom-up): starts with individual points and merges them. Divisive (top-down): starts with one cluster and splits it.",
+      "roman": "Agglomerative bottom-up hota hai jahan single points milte jate hain dendrogram ke zariye. Divisive top-down hai jahan bada cluster split hota rehta hai."
+    }
+  },
+  {
+    "id": 74,
+    "category": "Clustering",
+    "question": "What is DBSCAN and how does it differ from K-Means?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "DBSCAN clusters by density, identifies outliers/noise automatically, and can discover arbitrary shapes (unlike K-Means' spherical assumptions).",
+      "roman": "DBSCAN density-based hai. Yeh automatic clusters ke shapes pehchanta hai aur noise/outliers ko alag kar deta hai (centroids par depend nahi karta)."
+    }
+  },
+  {
+    "id": 75,
+    "category": "Clustering",
+    "question": "What are the limitations of K-Means clustering?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Sensitive to outliers, assumes spherical clusters of similar size, and requires specifying the number of clusters (K) beforehand.",
+      "roman": "Outliers par sensitive hai, scale and density variance ko handle nahi kar sakta aur K ki value pehle se batani parti hai."
+    }
+  },
+  {
+    "id": 76,
+    "category": "Clustering",
+    "question": "What is the difference between K-Means and K-Medoids?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "K-Means uses average/mean points as cluster centers (not actual data points). K-Medoids uses actual data points (medoids), making it robust to outliers.",
+      "roman": "K-Means cluster center average mean point ko banata hai. K-Medoids actual real data point ko center banata hai jisse outliers ka asar kam hota hai."
+    }
+  },
+  {
+    "id": 77,
+    "category": "Clustering",
+    "question": "What is a dendrogram in hierarchical clustering?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A tree-like diagram that records the sequences of merges or splits, allowing visualization of relationships between data groupings.",
+      "roman": "Hierarchical clustering mein tree structure diagram hota hai jo dikhata hai ke points aapas mein kis priority par connect hue."
+    }
+  },
+  {
+    "id": 78,
+    "category": "Clustering",
+    "question": "How do you evaluate clustering performance?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Using internal metrics (Silhouette score, Davies-Bouldin index) or external evaluation if actual labels are available (Adjusted Rand Index).",
+      "roman": "Unsupervised metrics jaise Silhouette index ya Rand Index (agar actual test labels available hon validation ke liye) se evaluation hoti hai."
+    }
+  },
+  {
+    "id": 79,
+    "category": "Clustering",
+    "question": "What is Gaussian Mixture Model (GMM) clustering?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A probabilistic clustering model that assumes data is generated from a mixture of several Gaussian distributions, allowing soft assignments (probabilities).",
+      "roman": "GMM probabilistic model hai. Yeh batata hai ke ek data point kis cluster mein kitne percent range par lie karta hai (soft clustering)."
+    }
+  },
+  {
+    "id": 80,
+    "category": "Clustering",
+    "question": "What is the initialization problem in K-Means and how is it solved (K-Means++)?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Bad initial centroid placement leads to poor sub-optimal clusters. K-Means++ solves this by selecting initial centroids far apart from each other.",
+      "roman": "Shuruat ke centroids agar pass ho toh bad clusters bante hain. K-Means++ naye centroids ko pehle centroids se maximum door select karta hai initialization mein."
+    }
+  },
+  {
+    "id": 81,
+    "category": "Dimensionality Reduction",
+    "question": "What is dimensionality reduction and why is it important?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Reducing input features of a dataset while keeping crucial info. It prevents overfitting, speeds up training, and aids visualization.",
+      "roman": "Unnecessary features ko kam karna bina original details ko zaya kiye. Is se training time kam hota hai aur visualization aasan hoti hai."
+    }
+  },
+  {
+    "id": 82,
+    "category": "Dimensionality Reduction",
+    "question": "Explain how Principal Component Analysis (PCA) works.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "It projects high-dimensional data onto orthogonal axes (Principal Components) that maximize variance in the data.",
+      "roman": "PCA data ko orthogonal directions (principal components) par project karta hai jahan data ki variance maximum rehti hai."
+    }
+  },
+  {
+    "id": 83,
+    "category": "Dimensionality Reduction",
+    "question": "What are eigenvalues and eigenvectors in the context of PCA?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Eigenvectors determine the directions of the new projection axes. Eigenvalues determine the magnitude of variance carried in each direction.",
+      "roman": "Eigenvectors direction batate hain principal components ki. Eigenvalues batate hain ke us component mein kitni variance (information) saved hai."
+    }
+  },
+  {
+    "id": 84,
+    "category": "Dimensionality Reduction",
+    "question": "What is explained variance ratio in PCA?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "The percentage of variance that each principal component accounts for, helping select the minimum number of components needed.",
+      "roman": "Yeh batata hai ke har PC ne pure dataset ki kitne percent information capture ki hai, taake hum components select kar sakein."
+    }
+  },
+  {
+    "id": 85,
+    "category": "Dimensionality Reduction",
+    "question": "What is the difference between PCA and LDA?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "PCA is unsupervised, focusing on maximizing variance. LDA is supervised, focusing on maximizing class separability.",
+      "roman": "PCA unsupervised hai aur variance maximum karne par focus karta hai. LDA supervised hai aur classes ke difference ko maximum dikhata hai."
+    }
+  },
+  {
+    "id": 86,
+    "category": "Dimensionality Reduction",
+    "question": "What is t-SNE and when is it used?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A non-linear dimensionality reduction technique focused on preserving local neighborhoods of points, ideal for 2D/3D data visualization.",
+      "roman": "t-SNE non-linear method hai jo paas wale points ka local relation preserve karta hai. Iska main use 2D/3D visualization mein hota hai."
+    }
+  },
+  {
+    "id": 87,
+    "category": "Dimensionality Reduction",
+    "question": "What is feature selection vs feature extraction?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Feature selection keeps a subset of original features. Feature extraction creates new combinations/features (e.g., PCA projection).",
+      "roman": "Feature selection original variables ka subset chunta hai. Feature extraction naye variables banata hai (jaise PCA combinations)."
+    }
+  },
+  {
+    "id": 88,
+    "category": "Dimensionality Reduction",
+    "question": "What is Singular Value Decomposition (SVD)?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A matrix factorization technique (A = U * Sigma * VT) used for dimensionality reduction (e.g., Truncated SVD) and recommender systems.",
+      "roman": "Matrix factorization ki technique hai jo dataset matrix ko components mein divide karti hai. Dimensionality reduction aur text mining mein use hoti hai."
+    }
+  },
+  {
+    "id": 89,
+    "category": "Dimensionality Reduction",
+    "question": "Explain the limitations of PCA.",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Assumes linear relationships, sensitive to outlier scaling, and makes principal components less interpretable than original variables.",
+      "roman": "PCA sirf linear relationship nikalta hai, outliers se jaldi affect hota hai, aur output components ko manually interpret karna mushkil hota hai."
+    }
+  },
+  {
+    "id": 90,
+    "category": "Dimensionality Reduction",
+    "question": "What is autoencoder-based dimensionality reduction?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Using neural networks with an encoder-decoder structure to compress data non-linearly into a bottleneck layer.",
+      "roman": "Deep learning autoencoders neural network ke zariye data ko non-linearly compress karte hain (bottleneck layer ke zariye)."
+    }
+  },
+  {
+    "id": 91,
+    "category": "Model Evaluation",
+    "question": "What is a confusion matrix and what metrics are derived from it?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A table showing TP, TN, FP, FN counts. Derived metrics: Accuracy, Precision, Recall, and F1-score.",
+      "roman": "Ek table jahan True/False positive/negative counts hotey hain. Isse Precision, Recall, aur F1-score calculate hote hain."
+    }
+  },
+  {
+    "id": 92,
+    "category": "Model Evaluation",
+    "question": "Explain precision, recall, and F1-score.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Precision: TP / (TP+FP) (avoid false positives). Recall: TP / (TP+FN) (avoid missing positives). F1-score: harmonic mean of both.",
+      "roman": "Precision: ghalti se positive predictions na ho TP / (TP+FP). Recall: real positive miss na ho TP / (TP+FN). F1-score: dono ka balance (harmonic mean)."
+    }
+  },
+  {
+    "id": 93,
+    "category": "Model Evaluation",
+    "question": "What is the ROC curve and AUC?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "ROC plots TPR vs FPR at various thresholds. AUC measures the entire area under the ROC curve (higher means better classification).",
+      "roman": "ROC curve classification thresholds par True/False Positive rate ka graph hai. AUC score model ki overall performance rate (0 to 1) dikhata hai."
+    }
+  },
+  {
+    "id": 94,
+    "category": "Model Evaluation",
+    "question": "What is the difference between accuracy and precision/recall when classes are imbalanced?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Accuracy can be deceptively high by predicting only the majority class. Precision and recall focus on the minority class performance.",
+      "roman": "Class imbalance mein accuracy misleading ho sakti hai. Precision aur Recall focus karte hain minority class ki details par."
+    }
+  },
+  {
+    "id": 95,
+    "category": "Model Evaluation",
+    "question": "What is cross-validation and why is it used?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Splitting data into folds to train/validate the model multiple times, ensuring performance generalizes and isn't dependent on single train/test splits.",
+      "roman": "Data ko loops mein train-test splits par train karna taake pata chale ke model generic test data par kaisa perform karega."
+    }
+  },
+  {
+    "id": 96,
+    "category": "Model Evaluation",
+    "question": "What is k-fold cross-validation?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Splits data into K subsets. The model trains K times, each time using a different subset for testing and the remaining K-1 for training.",
+      "roman": "Data ko 'K' groups mein divide kiya jata hai. K times loop chalta hai, har baar naya group testing ban jata hai aur baqi groups training ban jate hain."
+    }
+  },
+  {
+    "id": 97,
+    "category": "Model Evaluation",
+    "question": "What is stratified sampling in cross-validation?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Ensures that each fold contains approximately the same percentage of target classes as the original complete dataset.",
+      "roman": "Isme train/validation subsets banate waqt check kiya jata hai ke classes ki percentage balance ho, bilkul original dataset ki tarah."
+    }
+  },
+  {
+    "id": 98,
+    "category": "Model Evaluation",
+    "question": "What is the bias-variance tradeoff?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "High bias (underfitting) comes from simple assumptions. High variance (overfitting) comes from noise-fitting. Best model balances both.",
+      "roman": "Simple model mein high bias (underfitting) hota hai. Complex model mein high variance (overfitting) hota hai. Target dono ka balance seekhna hai."
+    }
+  },
+  {
+    "id": 99,
+    "category": "Model Evaluation",
+    "question": "What is the difference between Type I and Type II errors?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Type I error is a False Positive (predicting true when actual is false). Type II error is a False Negative (predicting false when actual is true).",
+      "roman": "Type I error False Positive hai (e.g. healthy bande ko mareez bol dena). Type II error False Negative hai (e.g. cancer wale ko negative bol dena)."
+    }
+  },
+  {
+    "id": 100,
+    "category": "Model Evaluation",
+    "question": "What evaluation metrics are used for regression models (MAE, MSE, RMSE)?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "MAE: average absolute errors. MSE: average squared errors (heavy penalties on outliers). RMSE: square root of MSE (same unit as y).",
+      "roman": "MAE linear errors check karta hai. MSE square of error check karta hai jo outliers par penalty lagata hai. RMSE normal scale error metrics hai."
+    }
+  },
+  {
+    "id": 101,
+    "category": "Feature Engineering",
+    "question": "What is feature engineering and why is it important?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Transforming raw data into meaningful features that represent the target problem better, improving machine learning model accuracy.",
+      "roman": "Raw variables ko asar-dar inputs mein convert karna taake learning models data ki details ko easily seekh sakein."
+    }
+  },
+  {
+    "id": 102,
+    "category": "Feature Engineering",
+    "question": "What is one-hot encoding vs label encoding?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Label encoding assigns a unique integer to each category. One-hot encoding creates binary columns for each category (avoiding ordinal relationships).",
+      "roman": "Label encoding categorical text ko integers (0,1,2) de deta hai. One-hot categories ke new columns banakar binary bits lagata hai."
+    }
+  },
+  {
+    "id": 103,
+    "category": "Feature Engineering",
+    "question": "What is feature scaling and why is it needed (normalization vs standardization)?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Normalization scales features to [0,1] range. Standardization centers data to mean=0 and variance=1. Vital for gradient and distance models.",
+      "roman": "Normalization data scale ko 0 to 1 range mein compress karti hai. Standardization mean=0 aur variance=1 karti hai normal distribution ke liye."
+    }
+  },
+  {
+    "id": 104,
+    "category": "Feature Engineering",
+    "question": "How do you handle missing data in a dataset?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "By deleting rows (listwise), or imputing values using mean/median/mode, forward/backward fill, or model-based imputation (KNN).",
+      "roman": "Ghalat/Khali rows remove karke, mean/median/mode impute karke, ya KNN imputer algorithm lagakar missing cells fill karke."
+    }
+  },
+  {
+    "id": 105,
+    "category": "Feature Engineering",
+    "question": "What is outlier detection and how do you handle outliers?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Identifying anomalies using Z-score or IQR. Handling: remove outliers, transform data (log scale), or cap/floor values.",
+      "roman": "IQR ya Z-score method se outliers find karna. Solution: unhein delete karna, log scale laga kar values normal karna, ya clip karna."
+    }
+  },
+  {
+    "id": 106,
+    "category": "Feature Engineering",
+    "question": "What is feature binning/discretization?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Grouping continuous features into discrete ranges/intervals (bins) to reduce noise or capture non-linear trends (e.g., grouping age into brackets).",
+      "roman": "Continuous variables ko groups/ranges mein distribute karna jaise Age ko brackets: 0-18, 18-35, 35+ mein baant dena noise khatam karne ke liye."
+    }
+  },
+  {
+    "id": 107,
+    "category": "Feature Engineering",
+    "question": "What is the difference between filter, wrapper, and embedded feature selection methods?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Filter: uses statistics correlation. Wrapper: runs models iteratively on subsets (greedy search). Embedded: done during model training (Lasso/Trees).",
+      "roman": "Filter statistical scores use karta hai. Wrapper bar-bar models train karke features combinations check karta hai. Embedded learning phase mein hi filter kar leta hai (jaise Lasso)."
+    }
+  },
+  {
+    "id": 108,
+    "category": "Feature Engineering",
+    "question": "What is target encoding?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Replacing a categorical value with the average target value of that category, highly effective but prone to overfitting if not regularized.",
+      "roman": "Isme kisi category text ki jagah us category ke target output ki average mean value likh di jaati hai (overfitting chance zyada hota hai)."
+    }
+  },
+  {
+    "id": 109,
+    "category": "Feature Engineering",
+    "question": "What is data leakage and how do you prevent it?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "When information from the test dataset is inadvertently shared with the model during training, prevented by scaling/imputing strictly inside cross-validation splits.",
+      "roman": "Training ke dauran test set ki information model ke pass leak ho jana. Isko rokne ke liye scaling/preprocessing hamesha cross-validation fold ke andar karte hain."
+    }
+  },
+  {
+    "id": 110,
+    "category": "Feature Engineering",
+    "question": "How do you handle categorical variables with high cardinality?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Using target encoding, frequency encoding, grouping rare categories into an 'Other' bucket, or using hashing tricks.",
+      "roman": "Target encoding ya frequency encoding use karke, ya choti/kam ane wali categories ko combine karke 'Other' category mein daal kar."
+    }
+  },
+  {
+    "id": 111,
+    "category": "Regularization and Optimization",
+    "question": "What is regularization and why is it used in ML?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Adding a penalty term to the loss function to constrain model weights, preventing overfitting and improving generalization.",
+      "roman": "Loss function mein penalty laga kar model ke weights ko bohot bada hone se rokna, taake overfitting control mein rahe."
+    }
+  },
+  {
+    "id": 112,
+    "category": "Regularization and Optimization",
+    "question": "Explain L1 (Lasso) and L2 (Ridge) regularization.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "L1 (Lasso) adds absolute weight values penalty, causing sparse weights (feature selection). L2 (Ridge) adds squared weight penalty, shrinking weights toward zero.",
+      "roman": "L1 (Lasso) weights ke absolute size par penalty lagata hai aur useless features ko zero kar deta hai. L2 (Ridge) squares penalty lagata hai jo weights ko shrink karta hai."
+    }
+  },
+  {
+    "id": 113,
+    "category": "Regularization and Optimization",
+    "question": "What is Elastic Net regularization?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A regularization technique that combines both L1 and L2 penalties in the loss function, balancing feature selection and weight shrinkage.",
+      "roman": "Yeh regularization method L1 (Lasso) aur L2 (Ridge) dono ke combination par chalta hai, jab features aapas mein correlated hon tab helpful hota hai."
+    }
+  },
+  {
+    "id": 114,
+    "category": "Regularization and Optimization",
+    "question": "What is the difference between batch, mini-batch, and stochastic gradient descent?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Batch: updates weights after looking at all data. SGD: updates after every single sample. Mini-batch: updates after small batches (e.g., 32/64).",
+      "roman": "Batch: pure dataset par loop lagane ke baad weight update karta hai. SGD: har single data point ke baad. Mini-batch: chote batches (jaise 32 samples) ke baad."
+    }
+  },
+  {
+    "id": 115,
+    "category": "Regularization and Optimization",
+    "question": "What is learning rate and how does it affect training?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A hyperparameter determining step size toward the minimum in gradient descent. Too high: diverges. Too low: extremely slow convergence.",
+      "roman": "Gradient descent ke updates ke step size ko learning rate kehte hain. Zyada ho to model seekh nahi pata (overshoot), kam ho to bohot slow chalta hai."
+    }
+  },
+  {
+    "id": 116,
+    "category": "Regularization and Optimization",
+    "question": "What is momentum in gradient descent optimization?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "An optimization technique that accelerates SGD by adding a fraction of the previous direction step, helping navigate out of local minima.",
+      "roman": "Yeh gradient updates ko physics ke momentum ki tarah speed deta hai, purane steps ki average vector ko add karke taake local minima se nikal sakein."
+    }
+  },
+  {
+    "id": 117,
+    "category": "Regularization and Optimization",
+    "question": "Explain Adam optimizer and how it differs from SGD.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Adam combines Adaptive Gradient (AdaGrad) and RMSProp, adjusting learning rates dynamically for each parameter based on historical updates.",
+      "roman": "Adam adaptive learning rates par chalta hai. Yeh momentum aur dynamic learning rate dono ko mix karta hai, jisse SGD ke mukable optimization bohot jaldi ho jati hai."
+    }
+  },
+  {
+    "id": 118,
+    "category": "Regularization and Optimization",
+    "question": "What is early stopping and how does it prevent overfitting?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Monitoring validation loss during training and stopping execution when the validation loss begins to rise (indicating overfitting to training set).",
+      "roman": "Training tabhi rok dena jab validation loss kam hone ki bajaye barhne lag jaye, jisse training set par overfitting nahi hoti."
+    }
+  },
+  {
+    "id": 119,
+    "category": "Regularization and Optimization",
+    "question": "What is dropout regularization?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A deep learning technique where randomly selected neurons are ignored/disabled during training, forcing networks to learn robust, distributed representations.",
+      "roman": "Deep learning mein neurons ko training ke dauran random percent (e.g. 20%) par disconnect kiya jata hai taake dependencies khatam hon aur robust features banein."
+    }
+  },
+  {
+    "id": 120,
+    "category": "Regularization and Optimization",
+    "question": "What is the vanishing gradient problem?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "When gradients become extremely small during backpropagation, causing weights in early layers to stop updating, halting learning in deep networks.",
+      "roman": "Deep networks mein backpropagation ke dauran weights update karne wale gradients itne chote ho jate hain ke shuruat ke neural network layers seekhna band kar dete hain."
+    }
+  },
+  {
+    "id": 121,
+    "category": "Neural Networks Basics",
+    "question": "What is a perceptron and how does it work?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "The basic building block of neural networks: takes inputs, multiplies by weights, sums them, adds bias, and passes through a step function for binary output.",
+      "roman": "Neural Network ka basic unit hai. Yeh inputs ko weights se multiply karke unka sum nikalta hai, bias add karta hai aur step function ke zariye binary output deta hai."
+    }
+  },
+  {
+    "id": 122,
+    "category": "Neural Networks Basics",
+    "question": "Explain the architecture of a feedforward neural network.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Consists of an input layer, one or more hidden layers, and an output layer, where connections flow strictly in one direction (forward).",
+      "roman": "Input layer, hidden layers aur output layer ka combination jahan connections sirf forward direction mein flow karte hain (no feedback loops)."
+    }
+  },
+  {
+    "id": 123,
+    "category": "Neural Networks Basics",
+    "question": "What is backpropagation and how does it work?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "The training process that calculates the gradient of the loss function with respect to weights using the calculus chain rule, propagating errors backward.",
+      "roman": "Calculus chain rule use karke output error ko network mein peeche bejhna aur har node ke weights ko shift karna loss function minimize karne ke liye."
+    }
+  },
+  {
+    "id": 124,
+    "category": "Neural Networks Basics",
+    "question": "What are activation functions and why are they needed?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Functions that introduce non-linear properties to neural networks, allowing them to learn complex, non-linear relationships in data.",
+      "roman": "Aise mathematical equations jo neural network mein non-linearity add karte hain taake models complex curved patterns ko solve kar sakein."
+    }
+  },
+  {
+    "id": 125,
+    "category": "Neural Networks Basics",
+    "question": "Compare ReLU, sigmoid, and tanh activation functions.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "ReLU maps negative values to 0 and positive as-is (solves vanishing gradient). Sigmoid maps to [0,1]. Tanh maps to [-1,1] (zero-centered).",
+      "roman": "ReLU negative ko 0 karta hai aur positive ko linear rakhta hai. Sigmoid 0 to 1 limit lagata hai. Tanh -1 to 1 limit lagata hai jo zero-centered hai."
+    }
+  },
+  {
+    "id": 126,
+    "category": "Neural Networks Basics",
+    "question": "What is the role of weights and biases in a neural network?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Weights scale the input feature strength (importance). Biases shift the activation function output up or down to better fit data shifts.",
+      "roman": "Weights input variables ki strength/impotance control karte hain. Bias activations ki position shift karta hai regression boundary fit karne ke liye."
+    }
+  },
+  {
+    "id": 127,
+    "category": "Neural Networks Basics",
+    "question": "What is a loss function and how is it different from a cost function?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Loss function calculates error for a single training sample. Cost function calculates the average error across the entire training dataset.",
+      "roman": "Loss function ek single training point ke prediction error ko bolte hain. Cost function pure dataset ke errors ke average aggregate sum ko bolte hain."
+    }
+  },
+  {
+    "id": 128,
+    "category": "Neural Networks Basics",
+    "question": "What is batch normalization and why is it used?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A technique that normalizes inputs of each layer within a mini-batch, stabilizing training, accelerating convergence, and acting as mild regularization.",
+      "roman": "Yeh layers ke intermediate outputs ko normalise (mean=0, std=1) karta hai batch levels par, training speed barhane aur stabilizers maintain karne ke liye."
+    }
+  },
+  {
+    "id": 129,
+    "category": "Neural Networks Basics",
+    "question": "What is the dying ReLU problem?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "When neurons output 0 for all training data due to large negative biases, causing gradients to become 0, meaning the weights never update again.",
+      "roman": "Agar ReLU neurons mein negative biases bohot zyada barh jayein, toh output permanent 0 ho jata hai aur gradient 0 hone ki wajah se neurons permanently dead ho jate hain."
+    }
+  },
+  {
+    "id": 130,
+    "category": "Neural Networks Basics",
+    "question": "What are training, validation, and test datasets?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Training: used to train weights. Validation: used to tune hyperparameters and prevent overfitting. Test: used for final bias-free performance evaluation.",
+      "roman": "Training set weights seekhne ke liye. Validation hyperparameters tune karne ke liye. Test final performance estimation nikalne ke liye bina bias ke."
+    }
+  },
+  {
+    "id": 131,
+    "category": "Deep Learning and CNN",
+    "question": "Explain Convolutional Neural Networks (CNN) and their architecture.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Neural networks designed for grid data like images. Key layers: convolution (spatial feature extraction), pooling (resolution reduction), fully connected (classification).",
+      "roman": "Images aur grid datasets ke liye specialized network. Structural units: Convolution (features search), Pooling (image size reduce), Fully Connected (classification)."
+    }
+  },
+  {
+    "id": 132,
+    "category": "Deep Learning and CNN",
+    "question": "What is a convolution operation and what is a filter/kernel?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A mathematical sliding dot-product of a small matrix (filter/kernel) over an input grid to detect local features like edges, curves, or textures.",
+      "roman": "Isme filter (choti matrix) image ke upar slide karti hai dot product karte hue, features (line, edge, circles) detect karne ke liye."
+    }
+  },
+  {
+    "id": 133,
+    "category": "Deep Learning and CNN",
+    "question": "What is pooling (max pooling, average pooling) in CNN?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Downsampling operations to reduce image resolution. Max pooling selects the maximum value in a window. Average pooling calculates the average value.",
+      "roman": "Feature maps ke size ko chota karna. Max pooling window mein se max value choose karta hai. Average pooling mean nikalta hai."
+    }
+  },
+  {
+    "id": 134,
+    "category": "Deep Learning and CNN",
+    "question": "What are stride and padding in CNN?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Stride: the step size the filter slides over the input. Padding: adding dummy pixels (usually zeros) to image borders to control output dimensions.",
+      "roman": "Stride filter ke slide karne ke step size ko bolte hain. Padding image borders par extra pixels (0s) lagana hai taake size control ho sake."
+    }
+  },
+  {
+    "id": 135,
+    "category": "Deep Learning and CNN",
+    "question": "Explain the concept of receptive field.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "The size of the region in the input layer that a specific pixel in a deeper feature map is sensitive to; increases in deeper layers.",
+      "roman": "Deep layers ka ek pixel original input image ke kitne area ko 'dekh' raha hai, us window size ko receptive field kehte hain."
+    }
+  },
+  {
+    "id": 136,
+    "category": "Deep Learning and CNN",
+    "question": "What is transfer learning and how is it used?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Taking a model trained on a large dataset (e.g., ImageNet) and fine-tuning it on a smaller target dataset, saving training time and resources.",
+      "roman": "Ek bade data (jaise ImageNet) par pre-trained model ke weights ko apne naye chote dataset par transfer karna aur thoda sa adjust (fine-tune) karna."
+    }
+  },
+  {
+    "id": 137,
+    "category": "Deep Learning and CNN",
+    "question": "What is the difference between object detection and image segmentation?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Object detection identifies objects with bounding boxes. Image segmentation labels every single pixel in the image to isolate exact object boundaries.",
+      "roman": "Object detection objects ke aaspas box (bounding box) banata hai. Image segmentation har single pixel ko boundary ke mutabiq classify karta hai."
+    }
+  },
+  {
+    "id": 138,
+    "category": "Deep Learning and CNN",
+    "question": "What are popular CNN architectures (AlexNet, VGG, ResNet)?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "AlexNet (early breakthrough), VGG (simple, deep stacks of 3x3 convolutions), ResNet (introduces skip connections to train ultra-deep networks).",
+      "roman": "AlexNet (classic start), VGG (3x3 blocks ka simple sequence), ResNet (ultra-deep layers ke liye skip connections introduce karne wala network)."
+    }
+  },
+  {
+    "id": 139,
+    "category": "Deep Learning and CNN",
+    "question": "How does ResNet solve the vanishing gradient problem (residual connections)?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "It uses residual (skip) connections that bypass one or more layers, allowing gradients to flow backward directly without degradation.",
+      "roman": "ResNet skip connections (bypass paths) use karta hai. Is se gradients directly backpropagate hote hain aur vanishing gradient problem nahi hoti."
+    }
+  },
+  {
+    "id": 140,
+    "category": "Deep Learning and CNN",
+    "question": "What is data augmentation for image data?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Creating new artificial training images by applying random transformations like rotation, flipping, cropping, and zooming to the original images.",
+      "roman": "Original images ko rotate, flip, crop, ya zoom karke artificial images banana taake model data scarcity se bache."
+    }
+  },
+  {
+    "id": 141,
+    "category": "RNN and Sequence Models",
+    "question": "What is a Recurrent Neural Network (RNN) and when is it used?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A neural network that processes sequential data (text, time-series) by keeping an internal state (memory) updated with sequential inputs.",
+      "roman": "Yeh sequences (time-series, text) ke liye use hota hai. Har step ka output purane steps ke memory state (context) par depend hota hai."
+    }
+  },
+  {
+    "id": 142,
+    "category": "RNN and Sequence Models",
+    "question": "What is the vanishing/exploding gradient problem in RNN?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "In long sequences, backpropagating through time causes gradients to exponentially decay (vanish) or grow (explode), making long-term memory poor.",
+      "roman": "Long text/sequence mein backpropagation back-in-time itni door chali jati hai ke gradient ya to 0 ho jata hai (vanish) ya infinite (exploding)."
+    }
+  },
+  {
+    "id": 143,
+    "category": "RNN and Sequence Models",
+    "question": "Explain LSTM networks and their gate mechanisms.",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Long Short-Term Memory. It prevents gradient decay using a cell state regulated by three gates: forget gate, input gate, and output gate.",
+      "roman": "LSTM gradient vanish hone se bachata hai cell state ke zariye. Isme 3 control systems hote hain: forget gate, input gate, aur output gate."
+    }
+  },
+  {
+    "id": 144,
+    "category": "RNN and Sequence Models",
+    "question": "What is a Gated Recurrent Unit (GRU) and how does it compare to LSTM?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A simplified version of LSTM using only two gates (update and reset gates) and merging the cell state and hidden state, making it faster to train.",
+      "roman": "GRU LSTM ka simple model hai jismein 2 gates hote hain (reset, update). Isme computational time kam lagta hai aur ye fast train hota hai."
+    }
+  },
+  {
+    "id": 145,
+    "category": "RNN and Sequence Models",
+    "question": "Explain bidirectional RNN.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A network that processes input sequences in both directions (forward and backward) simultaneously, capturing context from both past and future.",
+      "roman": "Yeh sequence ko dono directions (past to future aur future to past) mein scan karta hai taake sentence ka poora context seekha ja sake."
+    }
+  },
+  {
+    "id": 146,
+    "category": "RNN and Sequence Models",
+    "question": "What is seq2seq architecture?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "An encoder-decoder architecture that maps variable-length input sequences to variable-length output sequences, widely used in translation.",
+      "roman": "Encoder-Decoder structure jo ek raw input sequence ko dusre sequence mein convert karta hai (jaise translation: English to Urdu)."
+    }
+  },
+  {
+    "id": 147,
+    "category": "RNN and Sequence Models",
+    "question": "What is the attention mechanism and why is it important?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Allows seq2seq decoders to focus dynamically on specific relevant parts of the input sequence during output generation, solving long-term bottlenecks.",
+      "roman": "Attention mechanism decoder ko pure input sequence ke un specific parts par dynamically focus karne deta hai jo current step ke liye sabse relevant hain."
+    }
+  },
+  {
+    "id": 148,
+    "category": "RNN and Sequence Models",
+    "question": "Explain the self-attention mechanism.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Calculates the correlation/weight of each word in a sequence with every other word in the same sequence, capturing context internally (used in Transformers).",
+      "roman": "Yeh sequence ke har word ko baki saare words ke sath compare karke correlation score nikalta hai, text context ko pehchanne ke liye."
+    }
+  },
+  {
+    "id": 149,
+    "category": "RNN and Sequence Models",
+    "question": "What is Transformer architecture and how does it differ from RNN?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Uses self-attention and positional encodings instead of recurrent loops, allowing massive parallelization of sequence processing and faster training.",
+      "roman": "Transformer recurrent loops use nahi karta. Yeh positional encoding aur self-attention use karta hai, jis se sequential processing parallel ho jati hai."
+    }
+  },
+  {
+    "id": 150,
+    "category": "RNN and Sequence Models",
+    "question": "Explain positional encoding in Transformers.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Adds fixed mathematical vectors (using sine/cosine waves) to input word embeddings to represent word order, since Transformers process all words at once.",
+      "roman": "Kyunki transformers parallel text process karte hain, sequence order pehchanne ke liye inputs mein sine/cosine vectors add karte hain."
+    }
+  },
+  {
+    "id": 151,
+    "category": "NLP",
+    "question": "What is tokenization and lemmatization/stemming in NLP?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Tokenization: splitting text into words/tokens. Stemming: chopping word ends (crude). Lemmatization: mapping words to dictionary roots (linguistic).",
+      "roman": "Tokenization text ko words/tokens mein todna hai. Stemming word ke last alphabets cut karta hai. Lemmatization correct dictionary base word (lemma) nikalta hai."
+    }
+  },
+  {
+    "id": 152,
+    "category": "NLP",
+    "question": "What is Bag-of-Words and TF-IDF?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Bag-of-Words represents word frequency (no order). TF-IDF penalizes common words (like 'the'), emphasizing rare informative words across documents.",
+      "roman": "Bag-of-Words word frequency count matrix banata hai. TF-IDF un words ko zyada value deta hai jo specific documents mein unique aur important hon."
+    }
+  },
+  {
+    "id": 153,
+    "category": "NLP",
+    "question": "What are word embeddings (Word2Vec, GloVe)?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Dense vector representations of words where semantically similar words are mapped close together in a continuous geometric space.",
+      "roman": "Words ko dense vectors mein convert karna, jahan aapas mein related words high-dimensional space mein paas paas project hote hain."
+    }
+  },
+  {
+    "id": 154,
+    "category": "NLP",
+    "question": "Explain continuous bag-of-words (CBOW) vs Skip-gram in Word2Vec.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "CBOW predicts the target word from its surrounding context words. Skip-gram predicts the surrounding context words given a single target word.",
+      "roman": "CBOW context words ke help se center/target word predict karta hai. Skip-gram center word se target context words predict karta hai."
+    }
+  },
+  {
+    "id": 155,
+    "category": "NLP",
+    "question": "What is BERT and how does it pretrain (masked language modeling)?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Bidirectional Encoder Representations from Transformers. Pretrained by hiding (masking) random words in a sentence and predicting them bidirectionally.",
+      "roman": "BERT bidirectional transformer encoder hai. Yeh sentence ke random words ko mask (hide) karke unhein predict karne ke zariye pre-train hota hai."
+    }
+  },
+  {
+    "id": 156,
+    "category": "NLP",
+    "question": "What is GPT and how does it differ from BERT?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "BERT is an encoder-only model trained bidirectionally. GPT is a decoder-only model trained autoregressively (left-to-right) to predict the next word.",
+      "roman": "BERT encoder-only model hai jo bidirectional training karta hai. GPT decoder-only model hai jo left-to-right next word prediction seekhta hai."
+    }
+  },
+  {
+    "id": 157,
+    "category": "NLP",
+    "question": "What is N-gram language model?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A probabilistic model predicting the next word based on the occurrences of the previous N-1 words (unigram, bigram, trigram).",
+      "roman": "Yeh probabilistic model hai jo sequence mein next word predict karta hai, purane 'N-1' words ke occurrences ko analyze karke."
+    }
+  },
+  {
+    "id": 158,
+    "category": "NLP",
+    "question": "How do you handle out-of-vocabulary (OOV) words in NLP?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Using subword tokenization (Byte-Pair Encoding, WordPiece) that splits unknown words into smaller known subword units, or mapping to an '<UNK>' token.",
+      "roman": "Subword tokenization (BPE/WordPiece) ke zariye, jo unknown words ko chote pieces mein break kar ke unke patterns pehchanti hai, ya '<UNK>' token laga kar."
+    }
+  },
+  {
+    "id": 159,
+    "category": "NLP",
+    "question": "What is Named Entity Recognition (NER)?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "An NLP task that identifies and classifies key entities in unstructured text into predefined categories (names, locations, organizations, dates).",
+      "roman": "NLP task jo text mein se specific names, locations, dates, aur organizations ko locate aur tag karta hai."
+    }
+  },
+  {
+    "id": 160,
+    "category": "NLP",
+    "question": "Explain sentiment analysis and common challenges.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Classifying text polarity (positive, negative, neutral). Challenges: sarcasm, double negatives, context shifts, and domain-specific words.",
+      "roman": "Text ka mood (positive/negative) classify karna. Challenges: sarcasm (tanz), double negatives, aur specific domains ka alag meaning hona."
+    }
+  },
+  {
+    "id": 161,
+    "category": "Probability and Statistics for ML",
+    "question": "What is Bayes' theorem and how is it used in ML?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Calculates posterior probability: P(A|B) = P(B|A) * P(A) / P(B). Used in Naive Bayes classification, Bayesian optimization, and updating beliefs with data.",
+      "roman": "Formula: P(A|B) = P(B|A) * P(A) / P(B). Yeh probability update karta hai. Naive Bayes aur parameter tuning algorithms mein use hota hai."
+    }
+  },
+  {
+    "id": 162,
+    "category": "Probability and Statistics for ML",
+    "question": "What is the difference between probability and likelihood?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Probability calculates output outcome chances given fixed model parameters. Likelihood evaluates model parameter fits given observed fixed data.",
+      "roman": "Probability parameters ke base par outcomes ki chances batati hai. Likelihood observed data ke base par parameters ke fits ko test karti hai."
+    }
+  },
+  {
+    "id": 163,
+    "category": "Probability and Statistics for ML",
+    "question": "Explain the Central Limit Theorem and its importance.",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "States that the distribution of sample means approaches a normal distribution as sample size increases, regardless of the population's original shape.",
+      "roman": "Bina population shape ki parwah kiye, agar samples ka size bara ho (n>=30), toh unke means ki distribution hamesha normal distribution banti hai."
+    }
+  },
+  {
+    "id": 164,
+    "category": "Probability and Statistics for ML",
+    "question": "What is the difference between normal and binomial distribution?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Normal distribution is continuous, symmetric, and bell-shaped. Binomial distribution is discrete, representing success trials with fixed probabilities.",
+      "roman": "Normal distribution continuous aur bell-shaped hoti hai. Binomial distribution discrete outcomes (jaise head/tail coin trials) ko calculate karti hai."
+    }
+  },
+  {
+    "id": 165,
+    "category": "Probability and Statistics for ML",
+    "question": "Explain p-value and statistical significance.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "p-value is the probability of obtaining results extreme as observed, assuming null hypothesis is true. If p-value < alpha (e.g., 0.05), result is significant.",
+      "roman": "p-value batata hai ke results coincidental hain ya true. Agar p-value threshold (alpha 0.05) se chota ho, toh results statistically significant hote hain."
+    }
+  },
+  {
+    "id": 166,
+    "category": "Probability and Statistics for ML",
+    "question": "What is the difference between covariance and correlation?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Covariance measures direction of linear relationship. Correlation scales covariance between [-1, 1], indicating both direction and strength.",
+      "roman": "Covariance relationship ki sirf direction batata hai. Correlation standardized form hai [-1 to 1] jo direction aur strength dono batata hai."
+    }
+  },
+  {
+    "id": 167,
+    "category": "Probability and Statistics for ML",
+    "question": "What is hypothesis testing?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "A statistical method to test if a claim or assumption about a population parameter is supported by sample data (using null and alternative hypotheses).",
+      "roman": "Sample data ke base par statistical check lagana ke hamara claim sahi hai ya galat, Null aur Alternative hypothesis banakar."
+    }
+  },
+  {
+    "id": 168,
+    "category": "Probability and Statistics for ML",
+    "question": "What is Central Limit Theorem and how is it applied?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "CLT allows statistics to assume normal distributions for sample means, enabling Z-tests, t-tests, and confidence interval calculations.",
+      "roman": "CLT means ki normality ensure karta hai, jis se hum testing parameters (Z-test, t-test, confidence intervals) bina parameters limitations ke apply kar sakte hain."
+    }
+  },
+  {
+    "id": 169,
+    "category": "Probability and Statistics for ML",
+    "question": "Explain the difference between PDF and CDF.",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Probability Density Function (PDF) shows probability at a specific point. Cumulative Distribution Function (CDF) shows probability up to a specific point.",
+      "roman": "PDF specific point par probability density batata hai. CDF accumulation batata hai ke us point tak total cumulative probability kitni hai."
+    }
+  },
+  {
+    "id": 170,
+    "category": "Probability and Statistics for ML",
+    "question": "What is a Z-score and how is it used?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Measures how many standard deviations a data point is from the mean. Standard formula: (x - mean) / std. Used for scaling and outlier detection.",
+      "roman": "Yeh batata hai ke koi data point mean se kitna standard deviation door hai: (x - mean) / std. Isse outlier detection aur scaling hoti hai."
+    }
+  },
+  {
+    "id": 171,
+    "category": "Bias-Variance and Overfitting",
+    "question": "Explain the bias-variance tradeoff in detail.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Simple models have high bias (underfit) but low variance. Complex models have low bias but high variance (overfit). The goal is to minimize total error.",
+      "roman": "Simple models error/underfit karte hain (bias). Complex models details ke sath noise ratte hain (variance). Hamara goal dono ke error ko minimize karna hota hai."
+    }
+  },
+  {
+    "id": 172,
+    "category": "Bias-Variance and Overfitting",
+    "question": "What are the indicators of high bias (underfitting) and high variance (overfitting)?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "High bias: high training error and validation error. High variance: low training error but high validation error.",
+      "roman": "High bias: training aur validation dono error rates high hon. High variance: training error bilkul zero ho aur validation error high ho."
+    }
+  },
+  {
+    "id": 173,
+    "category": "Bias-Variance and Overfitting",
+    "question": "How do you address high bias in a model?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Increase model complexity, add more features, reduce regularization penalties, or train for more epochs.",
+      "roman": "Model ki complexity barha kar, extra features add karke, ya regularization penalties ko kam karke."
+    }
+  },
+  {
+    "id": 174,
+    "category": "Bias-Variance and Overfitting",
+    "question": "How do you address high variance in a model?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Collect more training data, add L1/L2 regularization, use dropout, prune decision trees, or use ensemble methods.",
+      "roman": "Zyada data collect karke, regularization add karke, neural networks mein dropout use karke, ya ensemble models lagakar."
+    }
+  },
+  {
+    "id": 175,
+    "category": "Bias-Variance and Overfitting",
+    "question": "What is the impact of dataset size on bias and variance?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Larger datasets reduce variance by making it harder for the model to overfit to noise, helping stabilize weight generalization.",
+      "roman": "Bada dataset models ko noise ratne se rokta hai, jisse variance kam ho jati hai aur weights zyada stable aur general ho jate hain."
+    }
+  },
+  {
+    "id": 176,
+    "category": "Bias-Variance and Overfitting",
+    "question": "How does model complexity affect bias and variance?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "As complexity increases, bias decreases and variance increases. The optimal model complexity lies at the minimum of the U-shaped total error curve.",
+      "roman": "Complexity barhne se bias kam hota hai par variance barh jati hai. Best model wahan hota hai jahan total error sabse kam ho."
+    }
+  },
+  {
+    "id": 177,
+    "category": "Bias-Variance and Overfitting",
+    "question": "What is the role of regularization in the bias-variance tradeoff?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Regularization introduces bias to drastically reduce variance, helping prevent overfitting in highly complex models.",
+      "roman": "Regularization thoda sa bias deliberately add karta hai taake high variance (overfitting) ko control kiya ja sake."
+    }
+  },
+  {
+    "id": 178,
+    "category": "Bias-Variance and Overfitting",
+    "question": "Explain the concept of double descent in deep learning.",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A phenomenon where, as model parameters grow past the interpolation threshold, validation error decreases again, violating classical tradeoff rules.",
+      "roman": "Deep learning mein model size aur data double-descent karte hain. Parameters threshold ke baad error badhne ki bajaye dobara kam hona shuru ho jata hai."
+    }
+  },
+  {
+    "id": 179,
+    "category": "Bias-Variance and Overfitting",
+    "question": "How does feature selection affect bias and variance?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Reducing features increases bias slightly but significantly decreases variance by eliminating noise and collinear features.",
+      "roman": "Features kam karne se bias thoda barhta hai lekin variance noise khatam hone ki wajah se bohot jaldi drop karti hai."
+    }
+  },
+  {
+    "id": 180,
+    "category": "Bias-Variance and Overfitting",
+    "question": "What is the relationship between ensemble methods and bias/variance?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Bagging targets variance reduction (combines high-variance models). Boosting targets bias reduction (adds models sequentially to improve prediction accuracy).",
+      "roman": "Bagging high-variance models ko average karke variance kam karti hai. Boosting sequential weak models se bias ko target karti hai."
+    }
+  },
+  {
+    "id": 181,
+    "category": "MLOps and Deployment",
+    "question": "What is MLOps and why is it important?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Machine Learning Operations. A set of practices to automate, deploy, monitor, and maintain ML pipelines reliably in production.",
+      "roman": "ML models ko servers par deploy karne, continuous monitoring karne, aur automated retraining pipelines chalane ki DevOps practice."
+    }
+  },
+  {
+    "id": 182,
+    "category": "MLOps and Deployment",
+    "question": "What is the difference between standard software engineering CI/CD and ML CI/CD?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Software CI/CD tests code. ML ... tests code, data validation, schemas, and requires continuous model validation and pipeline retraining.",
+      "roman": "Software CI/CD sirf code test aur deploy karta hai. ML CI/CD mein code ke sath data validation schemas aur automated retraining test hoti hai."
+    }
+  },
+  {
+    "id": 183,
+    "category": "MLOps and Deployment",
+    "question": "What is model drift and data drift and how do you monitor them?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Data drift: input features statistics change over time. Model drift: relations between features and target change. Monitored using statistical distance tests (KS-test).",
+      "roman": "Data drift: input distributions waqt ke sath badalna. Model drift: input aur output ka relation badalna. Isko KS-test ya statistical checking se monitor kiya jata hai."
+    }
+  },
+  {
+    "id": 184,
+    "category": "MLOps and Deployment",
+    "question": "Explain model serialization and format options (ONNX, Pickle, SavedModel).",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Serialization saves models to disk. Pickle: Python specific. ONNX: cross-framework open standard. SavedModel: TensorFlow production standard format.",
+      "roman": "Model save karne ke formats. Pickle: Python specific (unsecure). ONNX: framework agnostic (har platform par chalta hai). SavedModel: TensorFlow ka production format."
+    }
+  },
+  {
+    "id": 185,
+    "category": "MLOps and Deployment",
+    "question": "What is model serving (REST API, gRPC, batch scoring)?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "REST API: low-latency web access. gRPC: high-performance protocol using Protocol Buffers. Batch scoring: runs predictions on large datasets periodically offline.",
+      "roman": "REST API HTTP endpoints ke liye. gRPC low-latency fast server connections ke liye. Batch scoring offline periodic runs ke liye."
+    }
+  },
+  {
+    "id": 186,
+    "category": "MLOps and Deployment",
+    "question": "What is a feature store and why is it useful?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "A centralized repository that stores, processes, and serves features, ensuring identical feature calculation for both training and online inference.",
+      "roman": "Centralized database jo data features save karta hai taake real-time API serve karte waqt aur training ke dauran same feature calculations hon."
+    }
+  },
+  {
+    "id": 187,
+    "category": "MLOps and Deployment",
+    "question": "How do you monitor a deployed ML model's performance?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "By tracking inference latency, memory usage, error rates, prediction histograms, and calculating metrics using delayed ground truth.",
+      "roman": "Inference latency check karke, server errors, prediction outputs, aur jab ground truth label mile to metric accuracy monitor karke."
+    }
+  },
+  {
+    "id": 188,
+    "category": "MLOps and Deployment",
+    "question": "What is A/B testing for ML models?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Splitting user traffic between model A (current) and model B (new champion) to evaluate real-world business metrics before full rollout.",
+      "roman": "User traffic divide karna (e.g. 50-50%) taake naye model aur purane model ke results aur revenue metrics real users par test ho sakein."
+    }
+  },
+  {
+    "id": 189,
+    "category": "MLOps and Deployment",
+    "question": "What is shadow deployment vs canary deployment?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Shadow: new model receives copy of traffic but outputs aren't served (silent testing). Canary: new model receives small percentage (e.g., 5%) of live traffic.",
+      "roman": "Shadow: naye model ko requests copy milti hain but output use nahi hota (silent test). Canary: naye model ko thoda sa (e.g. 5%) live traffic milta hai."
+    }
+  },
+  {
+    "id": 190,
+    "category": "MLOps and Deployment",
+    "question": "What are challenges of deploying models at scale?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Managing high request throughput, maintaining low latency, scaling resources dynamically, model versioning, and monitoring data pipelines.",
+      "roman": "Heavy users loads par latency maintain karna, version control, automatic scaling pipelines chalana, aur real-time data input monitoring."
+    }
+  },
+  {
+    "id": 191,
+    "category": "Real World and System Design",
+    "question": "How would you design a recommendation system (collaborative filtering, content-based)?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Collaborative filtering: uses user-item interaction histories (similar users like similar items). Content-based: uses user profiles and item descriptions.",
+      "roman": "Collaborative filtering user behavior patterns check karti hai (doosre users ke recommendations par). Content-based product categories aur profile matching par chalta hai."
+    }
+  },
+  {
+    "id": 192,
+    "category": "Real World and System Design",
+    "question": "How would you design a search ranking model?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Use a two-stage pipeline: Retrieval (fast filtering of documents) and Ranking (complex ML model or cross-encoders evaluating retrieved candidates).",
+      "roman": "Two-stage pipeline: Pehle retrieval (mats fast filtering candidates nikalta hai) aur phir Ranking (deep learning cross-encoders list arrange karte hain)."
+    }
+  },
+  {
+    "id": 193,
+    "category": "Real World and System Design",
+    "question": "How would you handle cold start problems in recommendation systems?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "For new users: show popular/trending items or ask onboarding preference questions. For new items: use content-based metadata profiles first.",
+      "roman": "Naye users ko trending popular items dikha kar ya preferences puch kar. Naye products ko content metadata profile ke zariye inject karke."
+    }
+  },
+  {
+    "id": 194,
+    "category": "Real World and System Design",
+    "question": "How would you design an ad click-through rate (CTR) prediction system?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Use sparse inputs, categorical feature crossing, and models like Logistic Regression or Deep & Cross Networks served with sub-second latencies.",
+      "roman": "Feature crosses aur sparse inputs use karke Deep & Cross networks banana aur real-time latencies (miliseconds) par target CTR prediction nikalna."
+    }
+  },
+  {
+    "id": 195,
+    "category": "Real World and System Design",
+    "question": "How would you design an image search engine?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "Pass images through a pre-trained CNN to extract vector embeddings, store them in a vector database, and search using cosine similarity.",
+      "roman": "Images ko pre-trained CNN model se vector embeddings (dense arrays) mein badalna, vector database mein save karna aur cosine similarity se match karna."
+    }
+  },
+  {
+    "id": 196,
+    "category": "Real World and System Design",
+    "question": "How do you choose between building a custom model vs using an off-the-shelf API?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "Custom model: higher ROI for core competitive domains, custom data privacy constraints. API: faster time-to-market, lower initial cost, standard tasks.",
+      "roman": "Custom model tab banate hain jab custom data privacy aur uniqueness chahiye ho. API use karte hain faster time-to-market aur lower setup cost ke liye."
+    }
+  },
+  {
+    "id": 197,
+    "category": "Real World and System Design",
+    "question": "How do you handle real-time vs batch inference constraints?",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Real-time: requires low-latency architectures (caching, simple models, GPU serving). Batch: optimized for high-throughput, offline execution.",
+      "roman": "Real-time mein milliseconds latency chahiye hoti hai (model compression, caching). Batch offline hota hai, jahan large throughput pipelines optimization target hoti hain."
+    }
+  },
+  {
+    "id": 198,
+    "category": "Real World and System Design",
+    "question": "How would you design a fraud detection system?",
+    "difficulty": "Medium",
+    "answer": {
+      "en": "A two-step pipeline: real-time rule engine for instant blocks, followed by an asynchronous GNN or Isolation Forest model scanning transaction anomalies.",
+      "roman": "Instant rules filter lagana (speed blocks ke liye), aur back-end par asynchronous Isolation Forest ya Graph Neural Network lagakar checks run karna."
+    }
+  },
+  {
+    "id": 199,
+    "category": "Real World and System Design",
+    "question": "How do you design for privacy and fairness in machine learning?",
+    "difficulty": "Hard",
+    "answer": {
+      "en": "By auditing training datasets for demographic representation, using differential privacy, federated learning, and excluding sensitive protected attributes.",
+      "roman": "Demographic representation balance karke, data attributes check karke, differential privacy aur edge devices (federated learning) use karke."
+    }
+  },
+  {
+    "id": 200,
+    "category": "Real World and System Design",
+    "question": "Explain the end-to-end lifecycle of a machine learning project in production.",
+    "difficulty": "Easy",
+    "answer": {
+      "en": "Scope project, collect & label data, engineer features, train & evaluate models, deploy to server serving, monitor performance, and trigger retraining loop.",
+      "roman": "Scoping, data collection, feature engineering, training/validation, MLOps deployment, server monitoring, aur feedback loops par retrain karna."
+    }
+  }
+];
+
+const projects = [
+  {"id": 1, "title": "Real-time Traffic Congestion Predictor", "level": "Intermediate", "desc": "Build a pipeline to predict traffic congestion using real-time Uber Movement data and local weather APIs. Implement spatial-temporal models to forecast bottlenecks.", "stack": ["Python", "LSTM", "Docker", "FastAPI"], "resume": "Developed a real-time prediction model that reduced routing lookup latency by 14% and improved congestion forecast accuracy by 11% using temporal sequences."},
+  {"id": 2, "title": "Automated Content Moderation Pipeline", "level": "Advanced", "desc": "A production-ready pipeline that classifies text, image, and video content for safety violations. Integrates ensemble models for multimodal classification.", "stack": ["PyTorch", "BERT", "ResNet", "Kafka"], "resume": "Engineered an end-to-end multimodal moderation system processing 10k+ requests/min with a 99.2% recall rate on policy-violating content."},
+  {"id": 3, "title": "Distributed Recommendation System", "level": "Advanced", "desc": "Build a matrix-factorization based collaborative filtering recommendation engine at scale. Handles millions of ratings with cold-start mitigation logic.", "stack": ["PySpark", "ALS", "Redis", "Airflow"], "resume": "Scaled collaborative filtering ALS model to handle 5M user ratings, improving Click-Through Rate (CTR) by 8.4% and personalizing user feeds dynamically."},
+  {"id": 4, "title": "Anomaly Detection in Industrial Sensors", "level": "Intermediate", "desc": "Unsupervised learning project to detect failures in multi-sensor IoT equipment. Employs reconstruction error metrics to pinpoint abnormal behaviour.", "stack": ["Scikit-Learn", "Isolation Forest", "Autoencoders", "InfluxDB"], "resume": "Built predictive maintenance engine utilizing Isolation Forest and Autoencoders, reducing unplanned equipment downtime by 18% via early anomaly alerts."},
+  {"id": 5, "title": "Medical Image Segmentation App", "level": "Advanced", "desc": "Segment MRI scans to identify brain tumors or lung abnormalities. Build a user interface for radiologists to visualize overlays of predicted tumor regions.", "stack": ["TensorFlow", "U-Net", "React", "Flask"], "resume": "Trained a custom U-Net model achieving a 0.89 Dice Coefficient on medical segmentation data, deploying the backend as a low-latency API served to React frontend."},
+  {"id": 6, "title": "Financial Portfolio Optimization Bot", "level": "Intermediate", "desc": "Build an algorithmic trading helper that uses reinforcement learning and modern portfolio theory to rebalance assets to maximize Sharpe ratio.", "stack": ["Python", "Gym", "PPO", "Pandas"], "resume": "Implemented a Deep Q-Network (DQN) agent that outperformed standard S&P 500 benchmark buy-and-hold returns by 6.2% annually while maintaining balanced risk profiles."},
+  {"id": 7, "title": "Dynamic Retail Pricing Engine", "level": "Intermediate", "desc": "Predict optimal product prices based on competitor rates, search demand indices, and inventory levels. Includes elasticity estimation models.", "stack": ["XGBoost", "FastAPI", "PostgreSQL", "Grafana"], "resume": "Designed pricing model that maximized profit margins by 7% during peak seasonal traffic, accounting for consumer demand elasticity dynamically."},
+  {"id": 8, "title": "Voice-activated Smart Assistant", "level": "Intermediate", "desc": "Create a local assistant that converts speech to text, interprets intent using semantic similarity, and triggers actions before speaking back responses.", "stack": ["Whisper API", "Sentence-Transformers", "gTTS", "Python"], "resume": "Integrated speech pipelines with zero-shot semantic routers to achieve sub-second execution latency for conversational smart-home actions locally."},
+  {"id": 9, "title": "Document Search & QA System", "level": "Advanced", "desc": "A private semantic search engine over a company corpus. Implements Retrieval-Augmented Generation (RAG) to answer questions with strict citations.", "stack": ["LangChain", "ChromaDB", "LlamaIndex", "Streamlit"], "resume": "Architected a RAG document search system reducing knowledge-base lookup times for operations teams by 40% while generating answers with 95%+ citation precision."},
+  {"id": 10, "title": "Federated Learning Simulation", "level": "Advanced", "desc": "Implement a privacy-preserving framework where edge devices cooperatively train a global model without sharing their local raw datasets.", "stack": ["Flower Framework", "PyTorch", "gRPC", "Docker"], "resume": "Configured federated learning topology across 10 simulating client nodes, maintaining 94.5% global model accuracy while enforcing local data silos."}
+];
+
+// Initialize UI
+const statTotal = document.getElementById('statTotal');
+const statDone = document.getElementById('statDone');
+const statLeft = document.getElementById('statLeft');
+const statPct = document.getElementById('statPct');
+const progressBar = document.getElementById('progressBar');
+const qList = document.getElementById('qList');
+const projGrid = document.getElementById('projGrid');
+const searchInput = document.getElementById('searchInput');
+const categoryFilter = document.getElementById('categoryFilter');
+const statusFilter = document.getElementById('statusFilter');
+const diffFilters = document.getElementById('diffFilters');
+const noResults = document.getElementById('noResults');
+
+let activeTab = 'questions';
+let activeDiff = 'all';
+let doneIds = new Set();
+
+// Load done state
+try {
+  const saved = localStorage.getItem('ml_prep_done_ids_v1');
+  if (saved) {
+    doneIds = new Set(JSON.parse(saved));
+  }
+} catch(e){}
+
+// Populate categories filter
+const categories = [...new Set(questions.map(q => q.category))];
+categories.forEach(cat => {
+  const opt = document.createElement('option');
+  opt.value = cat;
+  opt.textContent = cat;
+  categoryFilter.appendChild(opt);
+});
+
+function updateStats() {
+  const total = questions.length;
+  const done = doneIds.size;
+  const left = total - done;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  statTotal.textContent = total;
+  statDone.textContent = done;
+  statLeft.textContent = left;
+  statPct.textContent = pct + '%';
+  progressBar.style.width = pct + '%';
+}
+
+function renderQuestions() {
+  qList.innerHTML = '';
+  const searchVal = searchInput.value.toLowerCase().trim();
+  const catVal = categoryFilter.value;
+  const statVal = statusFilter.value;
+
+  let visibleCount = 0;
+
+  questions.forEach(q => {
+    // search filter
+    const matchesSearch = q.question.toLowerCase().includes(searchVal) || q.category.toLowerCase().includes(searchVal);
+    // category filter
+    const matchesCat = catVal === 'all' || q.category === catVal;
+    // difficulty filter
+    const matchesDiff = activeDiff === 'all' || q.difficulty === activeDiff;
+    // status filter
+    const isDone = doneIds.has(q.id);
+    const matchesStat = statVal === 'all' || (statVal === 'done' && isDone) || (statVal === 'pending' && !isDone);
+
+    if (matchesSearch && matchesCat && matchesDiff && matchesStat) {
+      visibleCount++;
+      const card = document.createElement('div');
+      card.className = `q-card ${isDone ? 'done' : ''}`;
+      card.id = `q-card-${q.id}`;
+      
+      card.innerHTML = `
+        <div class="q-header-row" onclick="toggleCheckbox(${q.id}, event)">
+          <div class="q-check">${isDone ? '✓' : ''}</div>
+          <div class="q-body">
+            <div class="q-meta">
+              <span class="q-id">#${q.id}</span>
+              <span class="q-cat">${q.category}</span>
+              <span class="q-diff ${q.difficulty}">${q.difficulty}</span>
+            </div>
+            <div class="q-text">${q.question}</div>
+          </div>
+        </div>
+        
+        <button class="ans-trigger-btn" onclick="toggleAnswer(${q.id}, event)">
+          <span class="arrow">▼</span> <span class="btn-text">View Answer</span>
+        </button>
+        
+        <div class="q-ans-container" id="ans-${q.id}">
+          <div class="ans-block">
+            <div class="ans-label en">📘 English</div>
+            <div class="ans-content">${q.answer ? q.answer.en : 'Answer not loaded.'}</div>
+          </div>
+          <div class="ans-block">
+            <div class="ans-label roman">✍️ Roman Urdu/Hindi</div>
+            <div class="ans-content">${q.answer ? q.answer.roman : 'Jawab maujood nahi hai.'}</div>
+          </div>
+        </div>
+      `;
+
+      qList.appendChild(card);
+    }
+  });
+
+  if (visibleCount === 0) {
+    noResults.classList.remove('hidden');
+  } else {
+    noResults.classList.add('hidden');
+  }
+}
+
+function toggleCheckbox(id, event) {
+  // Prevent collapsing trigger from checking checkbox
+  if(event) event.stopPropagation();
+  
+  if (doneIds.has(id)) {
+    doneIds.delete(id);
+  } else {
+    doneIds.add(id);
+  }
+  localStorage.setItem('ml_prep_done_ids_v1', JSON.stringify([...doneIds]));
+  updateStats();
+  
+  // Update checkbox state visually without re-rendering entire list to preserve collapse state
+  const card = document.getElementById(`q-card-${id}`);
+  if (card) {
+    const isDone = doneIds.has(id);
+    if (isDone) {
+      card.classList.add('done');
+      card.querySelector('.q-check').textContent = '✓';
+    } else {
+      card.classList.remove('done');
+      card.querySelector('.q-check').textContent = '';
+    }
+  }
+}
+
+function toggleAnswer(id, event) {
+  if(event) event.stopPropagation();
+  
+  const container = document.getElementById(`ans-${id}`);
+  const btn = event.currentTarget;
+  
+  if (container.classList.contains('show')) {
+    container.classList.remove('show');
+    btn.classList.remove('expanded');
+    btn.querySelector('.btn-text').textContent = 'View Answer';
+  } else {
+    container.classList.add('show');
+    btn.classList.add('expanded');
+    btn.querySelector('.btn-text').textContent = 'Hide Answer';
+  }
+}
+
+function renderProjects() {
+  projGrid.innerHTML = '';
+  projects.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'proj-card';
+    card.innerHTML = `
+      <div class="proj-num">${String(p.id).padStart(2, '0')}</div>
+      <span class="proj-level">${p.level}</span>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="proj-stack">
+        ${p.stack.map(s => `<span>${s}</span>`).join('')}
+      </div>
+      <div class="proj-resume">
+        <b>Resume Bullet:</b> "${p.resume}"
+      </div>
+    `;
+    projGrid.appendChild(card);
+  });
+}
+
+// Tabs switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const tab = btn.getAttribute('data-tab');
+    activeTab = tab;
+
+    if (tab === 'questions') {
+      document.getElementById('questions-tab').classList.remove('hidden');
+      document.getElementById('projects-tab').classList.add('hidden');
+    } else {
+      document.getElementById('questions-tab').classList.add('hidden');
+      document.getElementById('projects-tab').classList.remove('hidden');
+    }
+  });
+});
+
+// Difficulty chips
+document.querySelectorAll('.diff-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.diff-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeDiff = chip.getAttribute('data-diff');
+    renderQuestions();
+  });
+});
+
+// Input event listeners
+searchInput.addEventListener('input', renderQuestions);
+categoryFilter.addEventListener('change', renderQuestions);
+statusFilter.addEventListener('change', renderQuestions);
+
+// Init
+updateStats();
+renderQuestions();
+renderProjects();
+</script>
+</body>
+</html>
